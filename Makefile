@@ -19,7 +19,8 @@ docker-compose-up-test: ## Bring up all Docker services (Rails app, PostgreSQL, 
 docker-compose-down-test: ## Bring down the Docker services
 	docker-compose -f $(DOCKER_COMPOSE_FILE) down
 
-bootstrap: docker-compose-up-test ## Fetch Ruby dependencies inside the Docker container
+bootstrap: docker-compose-up-test ## Match the Rails Ruby version and install gems
+	sh script/ensure_rails_ruby.sh "$(DOCKER_COMPOSE_FILE)" "$(RAILS_APP_SERVICE)"
 	docker-compose -f $(DOCKER_COMPOSE_FILE) exec $(RAILS_APP_SERVICE) bundle install
 
 db-test-prepare: docker-compose-up-test ## Prepare the test database inside the container
@@ -45,7 +46,8 @@ rbi-verify: db-test-prepare ## Verify committed gem and DSL interfaces after pre
 	docker-compose -f $(DOCKER_COMPOSE_FILE) exec -T $(RAILS_APP_SERVICE) bin/tapioca gems --verify
 	docker-compose -f $(DOCKER_COMPOSE_FILE) exec -T -e CI=1 $(RAILS_APP_SERVICE) bin/tapioca dsl --verify
 
-test-all: docker-build-test docker-compose-up-test db-test-prepare test test-tooling ## Build, setup, and run all tests
+test-all: bootstrap ## Bootstrap the Rails container and run all tests
+	$(MAKE) test test-tooling
 	@echo "All tests completed successfully."
 
 check: test test-tooling lint typecheck rbi-verify ## Run tests, tooling coverage, linting, type checking, and interface verification
