@@ -12,7 +12,7 @@ RSpec.describe ActiveConsumer do
 
       attr_reader :processed_payload
 
-      def self.name = "SchemaConsumer"
+      define_singleton_method(:name) { "SchemaConsumer" }
 
       message_schema do
         required(:event_id).filled(:string)
@@ -54,7 +54,7 @@ RSpec.describe ActiveConsumer do
     options_consumer = Class.new do
       include ActiveConsumer
 
-      def self.name = "OptionsConsumer"
+      define_singleton_method(:name) { "OptionsConsumer" }
 
       consumer_options do
         quorum_queue
@@ -77,7 +77,7 @@ RSpec.describe ActiveConsumer do
 
       attr_reader :processed_payload
 
-      def self.name = "RuleConsumer"
+      define_singleton_method(:name) { "RuleConsumer" }
 
       message_schema do
         optional(:payment_attempt_id).filled(:string)

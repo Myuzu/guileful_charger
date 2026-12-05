@@ -41,7 +41,7 @@ does not connect Hutch to RabbitMQ.
 | [`sorbet/rbi/gems/`](../sorbet/rbi/gems) | Generated gem interfaces |
 | [`sorbet/rbi/dsl/`](../sorbet/rbi/dsl) | Generated Rails/custom DSL interfaces |
 | [`sorbet/rbi/annotations/`](../sorbet/rbi/annotations) | Community annotations; refresh with `bin/tapioca annotations` |
-| [`sorbet/rbi/shims/`](../sorbet/rbi/shims) | Reviewed interfaces for dynamic rebilling values and Money precision |
+| [`sorbet/rbi/shims/`](../sorbet/rbi/shims) | Reviewed interfaces for dynamically defined application and library APIs |
 | [`sorbet/tapioca/compilers/`](../sorbet/tapioca/compilers) | Tested project-specific compiler code |
 
 Do not hand-edit generated RBIs. Keep manual contracts in `shims`, backed by
@@ -86,8 +86,17 @@ forwarding types rather than adding untyped annotations merely to satisfy strict
 | [`DecisionRecorderContract`](../app/services/rebilling/decision_recorder_contract.rb) | **`strict`** | Active planner hook: Context/Decision inputs with an ignored result |
 | [`ScoringPolicy`](../app/services/rebilling/scoring_policy.rb) | **`strict`** | Ignored context, RetryStep enumerable, Symbol-to-nil placeholder score map |
 | [`PostExhaustionPolicy`](../app/services/rebilling/post_exhaustion_policy.rb) | **`strict`** | Opaque ignored inputs, Symbol action (`:pause_subscription` today), no effects |
+| [`OutboxMessage`](../app/models/outbox_message.rb) | **`strict`** | Enqueue metadata, concrete record return, and chainable unpublished and claimable queries |
 
-The reviewed RBIs describe dynamic `Data.define` members and the dry-initializer
+`OutboxMessage.enqueue!` passes the payload to Rails for JSON serialization.
+Its caller signature describes string topics, optional Active Record aggregates,
+and optional integer versions. Rails still handles coercion and validation for
+untyped callers, including aggregates that supply an `id`. The
+[OutboxMessage query shim](../sorbet/rbi/shims/outbox_message_scopes.rbi) gives
+typed callers a `Time` or `ActiveSupport::TimeWithZone` cutoff for `claimable`.
+The Rails scope uses an exclusive upper bound and returns a lazy relation.
+
+The rebilling RBIs describe dynamic `Data.define` members and the dry-initializer
 readers these methods consume. Typed Data callers use keyword `.new`/`[]` and
 partial keyword `.with` updates. Ruby's positional constructors, equality,
 shallow freezing, and `with` behavior remain available at runtime; the interfaces
