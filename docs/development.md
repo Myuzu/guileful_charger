@@ -86,10 +86,10 @@ RabbitMQ administration and Prometheus ports are published by Compose.
 ## Native Ruby workflow
 
 Use the versions pinned in [`.ruby-version`](../.ruby-version) and
-[`Gemfile.lock`](../Gemfile.lock): Ruby **4.0.10**, Bundler **4.0.23**.
+[`Gemfile.lock`](../Gemfile.lock): Ruby **4.0.10**, Bundler **4.1.1**.
 
 ```bash
-gem install bundler -v 4.0.23
+gem install bundler -v 4.1.1
 bundle install
 RAILS_ENV=test bin/rails db:prepare
 bin/rspec
