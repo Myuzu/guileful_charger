@@ -69,6 +69,8 @@ forwarding types rather than adding untyped annotations merely to satisfy strict
 
 | Class | Current level | Checked contract |
 | --- | --- | --- |
+| [`ApplicationRecord`](../app/models/application_record.rb) | **`strict`** | Active Record abstract model base |
+| [`Customer`](../app/models/customer.rb) | **`strict`** | Customer associations through Tapioca's Rails DSL interfaces |
 | [`FailureClassifier`](../app/services/rebilling/failure_classifier.rb) | **`strict`** | Attempt/reason inputs and classification output; implements the classifier contract |
 | [`FailureClassifierContract`](../app/services/rebilling/failure_classifier_contract.rb) | **`strict`** | Injectable classifier interface: Attempt to FailureClassification |
 | [`FailureClassification`](../app/services/rebilling/failure_classification.rb) | **`strict`** | Symbol category, optional network recommendation, boolean flags |
@@ -219,6 +221,17 @@ check precision and apply an explicit rounding/rejection policy before convertin
 Do not use `T.cast(..., Integer)` or an unchecked `.to_i` to hide fractional
 subunits. [MoneyRails' monetized readers](https://github.com/RubyMoney/money-rails/blob/v3.0.0/lib/money-rails/active_record/monetizable.rb)
 return Money backed by the separate numeric column; those are different interfaces.
+
+The [MoneyRails accessor RBI](../sorbet/rbi/shims/money_rails_accessors.rbi) covers
+`Subscription#amount`, `Invoice#amount_total`, `Invoice#amount_paid`, and
+`PaymentAttempt#amount_attempted`. Readers may return `nil` when the backing
+attribute on an unsaved record contains `nil`. Typed callers can pass `Money`,
+numeric values, strings, monetized hashes, or `nil` to writers. Numeric values
+and strings represent major units. Hashes carry minor units under `cents` or
+`fractional`, with optional currency metadata. With the current models'
+MoneyRails options, assigning `nil` writes zero minor units. The direct writer
+result reflects conversion and currency handling. Active Record validates the
+record separately.
 
 Despite the name, `cents` means the currency's **minor units**, not universally
 hundredths. For example, one UAH is 100 subunits, one JPY is 1, and one KWD is

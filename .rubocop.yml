@@ -29,6 +29,8 @@ RSpecRails/InferredSpecType:
 Sorbet/StrictSigil:
   Enabled: true
   Include:
+    - "app/models/application_record.rb"
+    - "app/models/customer.rb"
     - "app/services/rebilling/attempt.rb"
     - "app/services/rebilling/context.rb"
     - "app/services/rebilling/decision.rb"
