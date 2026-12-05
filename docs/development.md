@@ -17,6 +17,7 @@ make check
 | Target | Effect |
 | --- | --- |
 | `make help` | List targets and descriptions; also the default `make` action |
+| `make bootstrap` | Start services, match the Rails Ruby version, and install gems |
 | `make docker-compose-up-test` | Start shared development/test services |
 | `make db-test-prepare` | Start services and prepare `guileful_charger_test` |
 | `make test` | Prepare the test database and run Rails specs |
@@ -25,7 +26,13 @@ make check
 | `make typecheck` | Run Sorbet without a database connection |
 | `make rbi-verify` | Prepare test DB, verify gem RBIs, then verify Rails DSL RBIs |
 | `make check` | Specs, tooling coverage, lint, typecheck, and RBI verification |
-| `make test-all` | Build the test image, start services, prepare DB, run Rails/tooling specs |
+| `make test-all` | Run bootstrap, then Rails and tooling specs |
+
+After updating Ruby, run `make bootstrap` or `make test-all`. Bootstrap
+compares the Ruby in the running Rails container with
+[`.ruby-version`](../.ruby-version). When the versions differ, it rebuilds and
+recreates `rails-app` using the pinned version and checks it again before
+installing gems.
 
 `make check` does not include Brakeman; run `make security-check` too. Source:
 [Makefile](../Makefile).
