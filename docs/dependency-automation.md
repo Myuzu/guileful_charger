@@ -15,6 +15,71 @@ weekly, with a seven-day release cooldown.
 | GitHub Actions | One group; commit-SHA pins retain version comments |
 | Docker images | No Dependabot update configuration |
 
+## Required approvals on `main`
+
+The [main review ruleset](../.github/rulesets/main-required-review.json) defines
+one required approval from a reviewer with write access. A reviewable push
+dismisses the previous approval. This covers recreated Dependabot PRs and the
+RBI publisher's follow-up commits.
+
+GitHub targets repository branch rulesets by ref. This rule applies to every
+PR into `main` and requires direct updates to go through a PR. There are no
+bypass actors. A PR from the sole maintainer stays blocked until another reviewer
+with write access approves it. Confirm that reviewer is available before
+activation if the maintainer needs to merge their own PRs.
+
+A gate scoped to Dependabot alone would require a separate trusted required
+check in this personal repository. The existing CI, Dependabot, and RBI
+publisher workflows retain their current permissions and triggers.
+
+### Activate the ruleset
+
+Before activating the rule, confirm each planned reviewer has at least write
+access. The PR author cannot satisfy the approval requirement.
+
+```sh
+gh api repos/Myuzu/guileful_charger/collaborators/REVIEWER/permission \
+  --jq '{login: .user.login, permission: .permission}'
+```
+
+After this configuration lands, a repository administrator can import the JSON
+under **Settings → Rulesets → New ruleset → Import a ruleset** or apply it once
+with the GitHub CLI from the repository root.
+
+```sh
+gh api --method POST repos/Myuzu/guileful_charger/rulesets \
+  --input .github/rulesets/main-required-review.json
+```
+
+Check the saved rule on `main`.
+
+```sh
+gh api repos/Myuzu/guileful_charger/rules/branches/main \
+  --jq '.[] | select(.type == "pull_request") | {ruleset_id, parameters}'
+```
+
+### Verify on a Dependabot PR
+
+Use this command before approval, after approval, and after an update to check
+the PR head and review state.
+
+```sh
+gh pr view PR_NUMBER --repo Myuzu/guileful_charger \
+  --json headRefOid,reviewDecision,mergeStateStatus,statusCheckRollup
+```
+
+1. Choose an open Dependabot PR into `main` with passing CI and zero approvals.
+   Confirm GitHub reports `REVIEW_REQUIRED` and blocks merging.
+2. Review and approve the current PR head with an eligible account. Confirm
+   GitHub reports `APPROVED` and the review gate is satisfied.
+3. After Dependabot recreates the PR or the publisher changes its diff, confirm
+   that GitHub requires approval again. Review the new head after the follow-up
+   checks pass.
+
+The checked-in JSON becomes effective after an administrator activates the rule
+in GitHub. [GitHub's ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-a-pull-request-before-merging)
+describes reviewer eligibility and stale approvals.
+
 ## RBI publishing flow
 
 Ruby interface files must follow gem changes. Generation loads PR dependencies;
