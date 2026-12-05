@@ -29,7 +29,7 @@ rebilling decisions.
 
 | Component | Repository configuration | Purpose |
 | --- | --- | --- |
-| Ruby / Bundler | [4.0.9](.ruby-version) / [4.0.23](Gemfile.lock) | Application and dependency tooling |
+| Ruby / Bundler | [4.0.10](.ruby-version) / [4.0.23](Gemfile.lock) | Application and dependency tooling |
 | Rails | [8.1.x](Gemfile) API mode | Models, services, and health endpoint |
 | PostgreSQL | [18.6](.devcontainer/postgres/Dockerfile), `pg_partman`, `pg_cron` | Billing state, outbox partitions, and maintenance |
 | RabbitMQ / Hutch | [4.4.0 management image](.devcontainer/compose.yaml) / [Hutch](config/hutch.yaml) | Event transport and consumers |
