@@ -2269,8 +2269,8 @@ module AMQ::Settings
     # @option settings [Integer] :connection_timeout (nil) Time in milliseconds to wait while establishing a TCP connection to the server before giving up.
     # @option settings [Fixnum] :channel_max (nil) Maximum number of channels to permit on this connection.
     # @option settings [Array] :auth_mechanism ([]) SASL authentication mechanisms to consider when negotiating a mechanism with the server. This parameter can be specified multiple times to specify multiple mechanisms, e.g. `?auth_mechanism=plain&auth_mechanism=amqplain`.
-    # @option settings [Boolean] :verify (false) Controls peer verification mode.
-    # @option settings [Boolean] :fail_if_no_peer_cert (false) When set to true, TLS connection will be rejected if client fails to provide a certificate.
+    # @option settings [Boolean] :verify (nil) Controls peer verification mode. nil means "not specified", leaving the default to the client.
+    # @option settings [Boolean] :fail_if_no_peer_cert (nil) When set to true, TLS connection will be rejected if client fails to provide a certificate.
     # @option settings [String] :cacertfile (nil) Certificate Authority (CA) certificate file path.
     # @option settings [String] :certfile (nil) Server certificate file path.
     # @option settings [String] :keyfile (nil) Server private key file path.
@@ -2338,13 +2338,13 @@ end
 # pkg:gem/amq-protocol#lib/amq/settings.rb:11
 AMQ::Settings::AMQPS = T.let(T.unsafe(nil), String)
 
-# pkg:gem/amq-protocol#lib/amq/uri.rb:11
+# pkg:gem/amq-protocol#lib/amq/uri.rb:6
 class AMQ::URI
   class << self
-    # pkg:gem/amq-protocol#lib/amq/uri.rb:32
+    # pkg:gem/amq-protocol#lib/amq/uri.rb:27
     def parse(connection_string); end
 
-    # pkg:gem/amq-protocol#lib/amq/uri.rb:88
+    # pkg:gem/amq-protocol#lib/amq/uri.rb:85
     def parse_amqp_url(s); end
 
     private
@@ -2352,15 +2352,15 @@ class AMQ::URI
     # Normalizes values returned by URI.decode_www_form.
     # @private
     #
-    # pkg:gem/amq-protocol#lib/amq/uri.rb:98
+    # pkg:gem/amq-protocol#lib/amq/uri.rb:95
     def as_boolean(val); end
   end
 end
 
 # @private
 #
-# pkg:gem/amq-protocol#lib/amq/uri.rb:13
+# pkg:gem/amq-protocol#lib/amq/uri.rb:8
 AMQ::URI::AMQP_DEFAULT_PORTS = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/amq-protocol#lib/amq/uri.rb:20
+# pkg:gem/amq-protocol#lib/amq/uri.rb:15
 AMQ::URI::DEFAULTS = T.let(T.unsafe(nil), Hash)
