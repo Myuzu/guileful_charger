@@ -15,19 +15,19 @@ class WebSocket::Driver
   # pkg:gem/websocket-driver#lib/websocket/driver.rb:72
   def initialize(socket, options = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:92
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:95
   def add_extension(extension); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:125
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:128
   def binary(message); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:137
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:140
   def close(reason = T.unsafe(nil), code = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:129
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:132
   def ping(*args); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:133
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:136
   def pong(*args); end
 
   # pkg:gem/websocket-driver#lib/websocket/driver.rb:70
@@ -36,52 +36,52 @@ class WebSocket::Driver
   # pkg:gem/websocket-driver#lib/websocket/driver.rb:70
   def ready_state; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:96
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:99
   def set_header(name, value); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:102
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:105
   def start; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:87
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:90
   def state; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:120
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:123
   def text(message); end
 
   private
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:158
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:161
   def fail(type, message); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:146
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:149
   def fail_handshake(error); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:164
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:167
   def open; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver.rb:171
+  # pkg:gem/websocket-driver#lib/websocket/driver.rb:174
   def queue(message); end
 
   class << self
-    # pkg:gem/websocket-driver#lib/websocket/driver.rb:176
+    # pkg:gem/websocket-driver#lib/websocket/driver.rb:179
     def client(socket, options = T.unsafe(nil)); end
 
-    # pkg:gem/websocket-driver#lib/websocket/driver.rb:200
+    # pkg:gem/websocket-driver#lib/websocket/driver.rb:203
     def encode(data, encoding = T.unsafe(nil)); end
 
-    # pkg:gem/websocket-driver#lib/websocket/driver.rb:216
+    # pkg:gem/websocket-driver#lib/websocket/driver.rb:219
     def host_header(uri); end
 
-    # pkg:gem/websocket-driver#lib/websocket/driver.rb:184
+    # pkg:gem/websocket-driver#lib/websocket/driver.rb:187
     def rack(socket, options = T.unsafe(nil)); end
 
-    # pkg:gem/websocket-driver#lib/websocket/driver.rb:180
+    # pkg:gem/websocket-driver#lib/websocket/driver.rb:183
     def server(socket, options = T.unsafe(nil)); end
 
-    # pkg:gem/websocket-driver#lib/websocket/driver.rb:224
+    # pkg:gem/websocket-driver#lib/websocket/driver.rb:227
     def validate_options(options, valid_keys); end
 
-    # pkg:gem/websocket-driver#lib/websocket/driver.rb:238
+    # pkg:gem/websocket-driver#lib/websocket/driver.rb:231
     def websocket?(env); end
   end
 end
@@ -94,30 +94,30 @@ class WebSocket::Driver::Client < ::WebSocket::Driver::Hybi
   # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:11
   def headers; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:60
+  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:61
   def parse(chunk); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:49
+  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:50
   def proxy(origin, options = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:53
+  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:54
   def start; end
 
   # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:11
   def status; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:45
+  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:46
   def version; end
 
   private
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:86
+  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:87
   def fail_handshake(message); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:77
+  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:78
   def handshake_request; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:93
+  # pkg:gem/websocket-driver#lib/websocket/driver/client.rb:94
   def validate_handshake; end
 
   class << self
@@ -189,24 +189,30 @@ class WebSocket::Driver::Draft75 < ::WebSocket::Driver
   # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:5
   def initialize(socket, options = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:21
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:31
   def close(reason = T.unsafe(nil), code = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:74
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:91
   def frame(buffer, type = T.unsafe(nil), error_type = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:28
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:38
   def parse(chunk); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:17
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:25
+  def start; end
+
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:21
   def version; end
 
   private
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:83
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:106
+  def handle_buffered_body; end
+
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:100
   def handshake_response; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:89
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft75.rb:113
   def parse_leading_byte(octet); end
 end
 
@@ -215,34 +221,28 @@ class WebSocket::Driver::Draft76 < ::WebSocket::Driver::Draft75
   # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:7
   def initialize(socket, options = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:31
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:21
   def close(reason = T.unsafe(nil), code = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:25
-  def start; end
-
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:21
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:17
   def version; end
 
   private
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:41
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:69
+  def get_key_value(key); end
+
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:54
+  def handle_buffered_body; end
+
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:31
   def handshake_response; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:66
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:46
   def handshake_signature; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:88
-  def number_from_key(key); end
-
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:81
+  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:62
   def parse_leading_byte(octet); end
-
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:73
-  def send_handshake_body; end
-
-  # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:93
-  def spaces_in_key(key); end
 end
 
 # pkg:gem/websocket-driver#lib/websocket/driver/draft76.rb:5
@@ -307,60 +307,63 @@ class WebSocket::Driver::Hybi < ::WebSocket::Driver
   # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:59
   def initialize(socket, options = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:86
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:94
   def add_extension(extension); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:129
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:144
   def binary(message); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:142
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:157
   def close(reason = T.unsafe(nil), code = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:159
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:174
   def frame(buffer, type = T.unsafe(nil), code = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:91
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:99
   def parse(chunk); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:133
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:148
   def ping(message = T.unsafe(nil), &callback); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:138
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:153
   def pong(message = T.unsafe(nil)); end
+
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:86
+  def start; end
 
   # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:82
   def version; end
 
   private
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:338
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:354
   def check_frame_length; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:349
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:365
   def emit_frame(buffer); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:397
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:413
   def emit_message; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:272
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:287
   def fail(type, message); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:234
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:249
   def handshake_response; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:327
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:343
   def parse_extended_length(buffer); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:310
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:326
   def parse_length(octet); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:277
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:293
   def parse_opcode(octet); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:198
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:213
   def send_frame(frame); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:260
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:275
   def shutdown(code, reason, error = T.unsafe(nil)); end
 
   class << self
@@ -708,15 +711,15 @@ class WebSocket::Driver::Server < ::WebSocket::Driver
   # pkg:gem/websocket-driver#lib/websocket/driver/server.rb:38
   def version; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/server.rb:60
+  # pkg:gem/websocket-driver#lib/websocket/driver/server.rb:61
   def write(buffer); end
 
   private
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/server.rb:66
+  # pkg:gem/websocket-driver#lib/websocket/driver/server.rb:67
   def fail_request(message); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/server.rb:71
+  # pkg:gem/websocket-driver#lib/websocket/driver/server.rb:72
   def open; end
 end
 
@@ -728,20 +731,23 @@ class WebSocket::Driver::StreamReader
   # pkg:gem/websocket-driver#lib/websocket/driver/stream_reader.rb:8
   def initialize; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/stream_reader.rb:30
+  # pkg:gem/websocket-driver#lib/websocket/driver/stream_reader.rb:34
   def each_byte; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/stream_reader.rb:13
+  # pkg:gem/websocket-driver#lib/websocket/driver/stream_reader.rb:17
   def put(chunk); end
 
   # Read bytes from the data:
   #
-  # pkg:gem/websocket-driver#lib/websocket/driver/stream_reader.rb:19
+  # pkg:gem/websocket-driver#lib/websocket/driver/stream_reader.rb:23
   def read(length); end
+
+  # pkg:gem/websocket-driver#lib/websocket/driver/stream_reader.rb:13
+  def size; end
 
   private
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/stream_reader.rb:41
+  # pkg:gem/websocket-driver#lib/websocket/driver/stream_reader.rb:47
   def prune; end
 end
 
