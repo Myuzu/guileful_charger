@@ -41,7 +41,7 @@ does not connect Hutch to RabbitMQ.
 | [`sorbet/rbi/gems/`](../sorbet/rbi/gems) | Generated gem interfaces |
 | [`sorbet/rbi/dsl/`](../sorbet/rbi/dsl) | Generated Rails/custom DSL interfaces |
 | [`sorbet/rbi/annotations/`](../sorbet/rbi/annotations) | Community annotations; refresh with `bin/tapioca annotations` |
-| [`sorbet/rbi/shims/`](../sorbet/rbi/shims) | Reviewed interfaces for dynamic rebilling values and Money precision |
+| [`sorbet/rbi/shims/`](../sorbet/rbi/shims) | Reviewed interfaces for dynamically defined application and library APIs |
 | [`sorbet/tapioca/compilers/`](../sorbet/tapioca/compilers) | Tested project-specific compiler code |
 
 Do not hand-edit generated RBIs. Keep manual contracts in `shims`, backed by
@@ -69,6 +69,8 @@ forwarding types rather than adding untyped annotations merely to satisfy strict
 
 | Class | Current level | Checked contract |
 | --- | --- | --- |
+| [`ApplicationRecord`](../app/models/application_record.rb) | **`strict`** | Active Record abstract model base |
+| [`Customer`](../app/models/customer.rb) | **`strict`** | Customer associations through Tapioca's Rails DSL interfaces |
 | [`FailureClassifier`](../app/services/rebilling/failure_classifier.rb) | **`strict`** | Attempt/reason inputs and classification output; implements the classifier contract |
 | [`FailureClassifierContract`](../app/services/rebilling/failure_classifier_contract.rb) | **`strict`** | Injectable classifier interface: Attempt to FailureClassification |
 | [`FailureClassification`](../app/services/rebilling/failure_classification.rb) | **`strict`** | Symbol category, optional network recommendation, boolean flags |
@@ -86,8 +88,17 @@ forwarding types rather than adding untyped annotations merely to satisfy strict
 | [`DecisionRecorderContract`](../app/services/rebilling/decision_recorder_contract.rb) | **`strict`** | Active planner hook: Context/Decision inputs with an ignored result |
 | [`ScoringPolicy`](../app/services/rebilling/scoring_policy.rb) | **`strict`** | Ignored context, RetryStep enumerable, Symbol-to-nil placeholder score map |
 | [`PostExhaustionPolicy`](../app/services/rebilling/post_exhaustion_policy.rb) | **`strict`** | Opaque ignored inputs, Symbol action (`:pause_subscription` today), no effects |
+| [`OutboxMessage`](../app/models/outbox_message.rb) | **`strict`** | Enqueue metadata, concrete record return, and chainable unpublished and claimable queries |
 
-The reviewed RBIs describe dynamic `Data.define` members and the dry-initializer
+`OutboxMessage.enqueue!` passes the payload to Rails for JSON serialization.
+Its caller signature describes string topics, optional Active Record aggregates,
+and optional integer versions. Rails still handles coercion and validation for
+untyped callers, including aggregates that supply an `id`. The
+[OutboxMessage query shim](../sorbet/rbi/shims/outbox_message_scopes.rbi) gives
+typed callers a `Time` or `ActiveSupport::TimeWithZone` cutoff for `claimable`.
+The Rails scope uses an exclusive upper bound and returns a lazy relation.
+
+The rebilling RBIs describe dynamic `Data.define` members and the dry-initializer
 readers these methods consume. Typed Data callers use keyword `.new`/`[]` and
 partial keyword `.with` updates. Ruby's positional constructors, equality,
 shallow freezing, and `with` behavior remain available at runtime; the interfaces
@@ -219,6 +230,17 @@ check precision and apply an explicit rounding/rejection policy before convertin
 Do not use `T.cast(..., Integer)` or an unchecked `.to_i` to hide fractional
 subunits. [MoneyRails' monetized readers](https://github.com/RubyMoney/money-rails/blob/v3.0.0/lib/money-rails/active_record/monetizable.rb)
 return Money backed by the separate numeric column; those are different interfaces.
+
+The [MoneyRails accessor RBI](../sorbet/rbi/shims/money_rails_accessors.rbi) covers
+`Subscription#amount`, `Invoice#amount_total`, `Invoice#amount_paid`, and
+`PaymentAttempt#amount_attempted`. Readers may return `nil` when the backing
+attribute on an unsaved record contains `nil`. Typed callers can pass `Money`,
+numeric values, strings, monetized hashes, or `nil` to writers. Numeric values
+and strings represent major units. Hashes carry minor units under `cents` or
+`fractional`, with optional currency metadata. With the current models'
+MoneyRails options, assigning `nil` writes zero minor units. The direct writer
+result reflects conversion and currency handling. Active Record validates the
+record separately.
 
 Despite the name, `cents` means the currency's **minor units**, not universally
 hundredths. For example, one UAH is 100 subunits, one JPY is 1, and one KWD is
