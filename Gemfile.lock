@@ -310,7 +310,7 @@ GEM
       coderay (~> 1.1)
       method_source (~> 1.0)
       reline (>= 0.6.0)
-    puma (8.1.3)
+    puma (8.1.4)
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
@@ -473,15 +473,15 @@ GEM
       fugit (~> 1.11)
       railties (>= 7.1)
       thor (>= 1.3.1)
-    sorbet (0.6.13729)
-      sorbet-static (= 0.6.13729)
-    sorbet-runtime (0.6.13729)
-    sorbet-static (0.6.13729-aarch64-linux)
-    sorbet-static (0.6.13729-universal-darwin)
-    sorbet-static (0.6.13729-x86_64-linux)
-    sorbet-static-and-runtime (0.6.13729)
-      sorbet (= 0.6.13729)
-      sorbet-runtime (= 0.6.13729)
+    sorbet (0.6.13734)
+      sorbet-static (= 0.6.13734)
+    sorbet-runtime (0.6.13734)
+    sorbet-static (0.6.13734-aarch64-linux)
+    sorbet-static (0.6.13734-universal-darwin)
+    sorbet-static (0.6.13734-x86_64-linux)
+    sorbet-static-and-runtime (0.6.13734)
+      sorbet (= 0.6.13734)
+      sorbet-runtime (= 0.6.13734)
     sorted_set (1.1.0)
       rbtree
     spoom (1.8.12)
@@ -705,7 +705,7 @@ CHECKSUMS
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
   prism (1.9.0) sha256=7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85
   pry (0.16.0) sha256=d76c69065698ed1f85e717bd33d7942c38a50868f6b0673c636192b3d1b6054e
-  puma (8.1.3) sha256=a12de11fb2f20f8a3ef25a5b1447eabe7142846719eeb9672ee8ec0705b8c3a8
+  puma (8.1.4) sha256=71859def3f0e055cd10307b608eb629b58d318b38af2e6fbb3aa6f8846c4b912
   raabro (1.5.0) sha256=3f998a7bc84f9c84df3ab580634d2e0a5bda4f0841168d56035f529c9877440a
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
   rack (3.2.9) sha256=8235c1d08f0c461bedcff4413bbeba888173e5b09e1332ae951c98f0ee460dcc
@@ -757,12 +757,12 @@ CHECKSUMS
   solid_cable (4.1.0) sha256=828e3d509207b82b4f05f4e9c85f696994710679b52d511aa7f97ebd212d3226
   solid_cache (1.0.10) sha256=bc05a2fb3ac78a6f43cbb5946679cf9db67dd30d22939ededc385cb93e120d41
   solid_queue (1.7.2) sha256=a22685e1d2ee14ce7b4e5d4592c9d8e837951884c51555609dee58679ed03325
-  sorbet (0.6.13729) sha256=88cf30748f6aa67b2ad80c96ca0d0f8c1316fbb7d4faa44dc8b6a8a328e9dd8d
-  sorbet-runtime (0.6.13729) sha256=96938487809ede21e6d5a52a9360243995e3a92d9aa2ce610cc741c795865892
-  sorbet-static (0.6.13729-aarch64-linux) sha256=5bc0dfc092d0ed7b59e500454fe7e853517eef64cba2046110e0871023d83a96
-  sorbet-static (0.6.13729-universal-darwin) sha256=2e61aa1e2eea7a2d64b944442d7f9e56ca49300c33a0e8d8d81ea10ba89f7a10
-  sorbet-static (0.6.13729-x86_64-linux) sha256=8089f3cdf4cd445aaa9ea9008413856618616d53478f5e7e7854d7763c561158
-  sorbet-static-and-runtime (0.6.13729) sha256=9e07a79d3d9b1a4ccf77fafef23f1bf93ef8aae12ca348967dd5e3ebe9fa9926
+  sorbet (0.6.13734) sha256=25b934826476d3d2d8ce872a63093d56e0a109f9e6f01c20edc8aa5eea2d9cfd
+  sorbet-runtime (0.6.13734) sha256=7490038d5d1b4af9f6adaf9db01025cba655c828ba4965db98baa527ae1d4171
+  sorbet-static (0.6.13734-aarch64-linux) sha256=eeacb75002df270b98df15c0b24a8fd280694d6ca3221e07b4f3a93fbced8990
+  sorbet-static (0.6.13734-universal-darwin) sha256=0eac7efa3ad2c252380280baa2341c64dabcf7f60e5b908552a36387afdb5da7
+  sorbet-static (0.6.13734-x86_64-linux) sha256=e24e530103be8ee0b73491005a27d676aec2d60e95adba12bf5d11f32d4e3b75
+  sorbet-static-and-runtime (0.6.13734) sha256=1227743838256bff8a4ef3e26d745e5b29acbc3826c81b0a71e1a70d005e36a1
   sorted_set (1.1.0) sha256=bac01eb16b6bcfcdb7d732a28e87422be8b5c9fdcfeadbe9072682407524ee83
   spoom (1.8.12) sha256=089606b042dbe84185361e3e31c7902099877d5f47bb62e972efc43029f62cd5
   sshkit (1.25.0) sha256=c8c6543cdb60f91f1d277306d585dd11b6a064cb44eab0972827e4311ff96744
@@ -783,9 +783,6 @@ CHECKSUMS
   websocket-driver (0.9.2) sha256=e209b7fc987347ece48aec8ef724f6281ae8d3c540bf018f2cfb84923339f576
   websocket-extensions (0.3.0) sha256=1492aabd79218294b564e67e9ee6a90abdac1a2981d35a49848bbc39754f0752
   zeitwerk (2.8.3) sha256=2c85125a8467ce069e20123d1e709a08955c9d29c118c25b46b7b7fafdbb92e5
-
-RUBY ABIS
-  4.0
 
 RUBY VERSION
   ruby 4.0.10
