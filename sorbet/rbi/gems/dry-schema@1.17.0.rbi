@@ -31,7 +31,7 @@ module Dry::Schema
     # @example
     #   Dry::Schema.JSON do
     #     required(:name).filled(:string)
-    #     required(:age).value(:integer, gt?: 0)
+    #     required(:age).value(:integer, gt: 0)
     #   end
     #
     # @return [Params]
@@ -50,7 +50,7 @@ module Dry::Schema
     # @example
     #   Dry::Schema.Params do
     #     required(:name).filled(:string)
-    #     required(:age).value(:integer, gt?: 0)
+    #     required(:age).value(:integer, gt: 0)
     #   end
     #
     # @return [Params]
@@ -79,7 +79,7 @@ module Dry::Schema
     # @example
     #   Dry::Schema.define do
     #     required(:name).filled(:string)
-    #     required(:age).value(:integer, gt?: 0)
+    #     required(:age).value(:integer, gt: 0)
     #   end
     #
     # @param [Hash] options
@@ -168,7 +168,7 @@ class Dry::Schema::Config
 
   # @api private
   #
-  # pkg:gem/dry-schema#lib/dry/schema/config.rb:68
+  # pkg:gem/dry-schema#lib/dry/schema/config.rb:73
   def inspect; end
 
   private
@@ -177,12 +177,12 @@ class Dry::Schema::Config
   #
   # @api private
   #
-  # pkg:gem/dry-schema#lib/dry/schema/config.rb:77
+  # pkg:gem/dry-schema#lib/dry/schema/config.rb:82
   def method_missing(meth, *, **, &); end
 
   # @api private
   #
-  # pkg:gem/dry-schema#lib/dry/schema/config.rb:63
+  # pkg:gem/dry-schema#lib/dry/schema/config.rb:68
   def respond_to_missing?(meth, include_private = T.unsafe(nil)); end
 end
 
@@ -420,7 +420,7 @@ class Dry::Schema::DSL
   #
   #   required(:age).value(:integer)
   #
-  #   required(:user_limit).value(:integer, gt?: 0)
+  #   required(:user_limit).value(:integer, gt: 0)
   #
   #   required(:tags).filled { array? | str? }
   #
@@ -1120,12 +1120,12 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   #
   # @api public
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:176
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:193
   def array(*, **, &); end
 
   # @api private
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:198
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:215
   def custom_type?; end
 
   # Specify predicates that should be applied to each element of an array
@@ -1135,10 +1135,10 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   # manually.
   #
   # @example a list of strings
-  #   required(:tags).value(:array, min_size?: 2).each(:str?)
+  #   required(:tags).value(:array, min_size: 2).each(:str?)
   #
   # @example a list of hashes
-  #   required(:tags).value(:array, min_size?: 2).each(:hash) do
+  #   required(:tags).value(:array, min_size: 2).each(:hash) do
   #     required(:name).filled(:string)
   #   end
   #
@@ -1146,7 +1146,7 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   #
   # @api public
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:157
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:174
   def each(*, **, &); end
 
   # Prepends `:filled?` predicate
@@ -1155,13 +1155,13 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   #   required(:name).filled(:string)
   #
   # @example with a type spec and a predicate
-  #   required(:name).filled(:string, format?: /\w+/)
+  #   required(:name).filled(:string, format: /\w+/)
   #
   # @return [Macros::Core]
   #
   # @api public
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:80
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:97
   def filled(*args, **opts, &block); end
 
   # Specify a nested hash with enforced `hash?` type-check
@@ -1173,7 +1173,7 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   #
   # @api public
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:134
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:151
   def hash(*, **, &); end
 
   # Set type specification and predicates for a maybe value
@@ -1187,7 +1187,7 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   #
   # @api public
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:98
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:115
   def maybe(*args, **opts, &block); end
 
   # Specify a nested hash without enforced `hash?` type-check
@@ -1197,7 +1197,7 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   # manually.
   #
   # @example
-  #   required(:tags).value(:hash, min_size?: 1).schema do
+  #   required(:tags).value(:hash, min_size: 1).schema do
   #     required(:name).value(:string)
   #   end
   #
@@ -1205,13 +1205,13 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   #
   # @api public
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:120
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:137
   def schema(*, **, &); end
 
   # Set type spec
   #
   # @example
-  #   required(:name).type(:string).value(min_size?: 2)
+  #   required(:name).type(:string).value(min_size: 2)
   #
   # @param [Symbol, Array, Dry::Types::Type] spec
   #
@@ -1219,11 +1219,15 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   #
   # @api public
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:192
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:209
   def type(spec); end
 
   # @overload value(*predicates, **predicate_opts)
   #   Set predicates without and with arguments
+  #
+  #   Predicates with arguments may be given as keywords, with or without their question
+  #   mark: `min_size: 2` and `min_size?: 2` are the same. Including the question mark is
+  #   always unambiguous, so use it if a predicate name could clash with a macro option.
   #
   #   @param [Array<Symbol>] predicates
   #   @param [Hash] predicate_opts
@@ -1232,10 +1236,13 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   #     required(:name).value(:filled?)
   #
   #   @example with a predicate with arguments
-  #     required(:name).value(min_size?: 2)
+  #     required(:name).value(min_size: 2)
   #
   #   @example with a predicate with and without arguments
-  #     required(:name).value(:filled?, min_size?: 2)
+  #     required(:name).value(:filled?, min_size: 2)
+  #
+  #   @example with a predicate name that includes its question mark
+  #     required(:name).value(min_size?: 2)
   #
   #   @example with a block
   #     required(:name).value { filled? & min_size?(2) }
@@ -1244,31 +1251,43 @@ class Dry::Schema::Macros::DSL < ::Dry::Schema::Macros::Core
   #
   # @api public
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:55
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:72
   def value(*args, **opts, &block); end
 
   private
 
   # @api private
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:205
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:222
   def append_macro(macro_type); end
 
   # @api private
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:222
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:239
   def extract_type_spec(args, nullable: T.unsafe(nil), set_type: T.unsafe(nil)); end
 
   # @api private
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:263
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:280
   def resolve_type(type_spec, nullable); end
 
   # @api private
   #
-  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:274
+  # pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:291
   def schema_or_predicate?(arg); end
 end
+
+# Keyword options that macros read for themselves, rather than treating them as predicates
+#
+# These must never share a name with a built-in predicate (minus its question mark), since
+# predicate keywords may be written without the question mark. A custom predicate that
+# shares one of these names can still be used by including its question mark, e.g.
+# `type_rule?: 1`.
+#
+# @api private
+#
+# pkg:gem/dry-schema#lib/dry/schema/macros/dsl.rb:24
+Dry::Schema::Macros::DSL::MACRO_OPTIONS = T.let(T.unsafe(nil), Array)
 
 # Macro used to specify predicates for each element of an array
 #
@@ -1348,7 +1367,7 @@ class Dry::Schema::Macros::Key < ::Dry::Schema::Macros::DSL
   # Specify predicates that should be applied before coercion
   #
   # @example check format before coercing to a date
-  #   required(:publish_date).filter(format?: /\d{4}-\d{2}-\d{2}).value(:date)
+  #   required(:publish_date).filter(format: /\d{4}-\d{2}-\d{2}).value(:date)
   #
   # @see Macros::Key#value
   #
@@ -2096,12 +2115,50 @@ end
 #
 # pkg:gem/dry-schema#lib/dry/schema/messages.rb:8
 module Dry::Schema::Messages
+  # Returns the backend for the given identifier (`:i18n` or `:yaml`), or the given object
+  # itself if it can build messages, such as a subclass of {Abstract}
+  #
+  # The backend's `build` receives only the options for settings defined on {Abstract}. If a
+  # subclass adds its own settings, they keep their defaults unless the subclass sets them.
+  #
+  # A custom backend only needs `build(options)`, which must return an object that implements
+  # the {Abstract} interface. It does not need `#merge`.
+  #
+  # @api private
+  #
+  # pkg:gem/dry-schema#lib/dry/schema/messages.rb:37
+  def backend(identifier); end
+
   # pkg:gem/dry-schema#lib/dry/schema/messages.rb:16
   def setup(config); end
 
+  private
+
+  # pkg:gem/dry-schema#lib/dry/schema/messages.rb:48
+  def invalid_backend_message(identifier); end
+
   class << self
+    # Returns the backend for the given identifier (`:i18n` or `:yaml`), or the given object
+    # itself if it can build messages, such as a subclass of {Abstract}
+    #
+    # The backend's `build` receives only the options for settings defined on {Abstract}. If a
+    # subclass adds its own settings, they keep their defaults unless the subclass sets them.
+    #
+    # A custom backend only needs `build(options)`, which must return an object that implements
+    # the {Abstract} interface. It does not need `#merge`.
+    #
+    # @api private
+    #
+    # pkg:gem/dry-schema#lib/dry/schema/messages.rb:37
+    def backend(identifier); end
+
     # pkg:gem/dry-schema#lib/dry/schema/messages.rb:16
     def setup(config); end
+
+    private
+
+    # pkg:gem/dry-schema#lib/dry/schema/messages.rb:48
+    def invalid_backend_message(identifier); end
   end
 end
 
