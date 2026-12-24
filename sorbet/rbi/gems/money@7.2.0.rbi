@@ -42,12 +42,13 @@ class Money
   #   Money.new(100, "USD") #=> #<Money @fractional=100 @currency="USD">
   #   Money.new(100, "EUR") #=> #<Money @fractional=100 @currency="EUR">
   #
-  # pkg:gem/money#lib/money/money.rb:363
+  # pkg:gem/money#lib/money/money.rb:357
   def initialize(obj, currency = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # Splits a given amount in parts without losing pennies. The left-over pennies will be
-  # distributed round-robin amongst the parties. This means that parts listed first will likely
-  # receive more pennies than ones listed later.
+  # Splits a given amount in parts without losing pennies. Parts are allocated from the last
+  # one to the first, each truncated to whole pennies, and the first part receives whatever
+  # remains, so the left-over pennies go to the parts listed first. This means that parts
+  # listed first will likely receive more pennies than ones listed later.
   #
   # Pass [2, 1, 1] as input to give twice as much to part1 as part2 or
   # part3 which results in 50% of the cash to party1, 25% to part2, and 25% to part3. Passing a
@@ -63,7 +64,7 @@ class Money
   #   Money.new(100, "USD").allocate(2) #=> [Money.new(50), Money.new(50)]
   #   Money.new(100, "USD").allocate(3) #=> [Money.new(34), Money.new(33), Money.new(33)]
   #
-  # pkg:gem/money#lib/money/money.rb:583
+  # pkg:gem/money#lib/money/money.rb:578
   def allocate(parts); end
 
   # Returns the numerical value of the money.
@@ -76,7 +77,7 @@ class Money
   # @see #to_d
   # @see #fractional
   #
-  # pkg:gem/money#lib/money/money.rb:399
+  # pkg:gem/money#lib/money/money.rb:393
   def amount; end
 
   # Receive a money object with the same amount as the current Money object
@@ -88,7 +89,7 @@ class Money
   #   n = Money.new(100, "USD").as_ca_dollar
   #   n.currency #=> #<Money::Currency id: cad>
   #
-  # pkg:gem/money#lib/money/money.rb:549
+  # pkg:gem/money#lib/money/money.rb:543
   def as_ca_dollar; end
 
   # Receive a money object with the same amount as the current Money object
@@ -100,7 +101,7 @@ class Money
   #   n = Money.new(100, "USD").as_euro
   #   n.currency #=> #<Money::Currency id: eur>
   #
-  # pkg:gem/money#lib/money/money.rb:561
+  # pkg:gem/money#lib/money/money.rb:555
   def as_euro; end
 
   # Receive a money object with the same amount as the current Money object
@@ -112,7 +113,7 @@ class Money
   #   n = Money.new(100, "CAD").as_us_dollar
   #   n.currency #=> #<Money::Currency id: usd>
   #
-  # pkg:gem/money#lib/money/money.rb:537
+  # pkg:gem/money#lib/money/money.rb:531
   def as_us_dollar; end
 
   # @!attribute [r] currency
@@ -147,17 +148,17 @@ class Money
   #
   # @return [String]
   #
-  # pkg:gem/money#lib/money/money.rb:630
+  # pkg:gem/money#lib/money/money.rb:626
   def decimal_mark; end
 
   # DEPRECATED.
   #
   # @see #amount
   #
-  # pkg:gem/money#lib/money/money.rb:383
+  # pkg:gem/money#lib/money/money.rb:377
   def dollars; end
 
-  # pkg:gem/money#lib/money/money.rb:635
+  # pkg:gem/money#lib/money/money.rb:631
   def dup_with(options = T.unsafe(nil)); end
 
   # Receive the amount of this money object in another Currency.
@@ -177,8 +178,8 @@ class Money
   #   Money.new(2000, "USD").exchange_to("EUR") {|x| x.round}
   #   Money.new(2000, "USD").exchange_to(Currency.new("EUR"))
   #
-  # pkg:gem/money#lib/money/money.rb:520
-  def exchange_to(other_currency, &rounding_method); end
+  # pkg:gem/money#lib/money/money.rb:514
+  def exchange_to(other_currency, &); end
 
   # Creates a formatted price string according to several rules.
   #
@@ -186,7 +187,7 @@ class Money
   #
   # @return [String]
   #
-  # pkg:gem/money#lib/money/money.rb:613
+  # pkg:gem/money#lib/money/money.rb:609
   def format(*rules); end
 
   # The value of the monetary amount represented in the fractional or subunit
@@ -217,14 +218,14 @@ class Money
   # @example
   #   Money.new(100).hash #=> 908351
   #
-  # pkg:gem/money#lib/money/money.rb:410
+  # pkg:gem/money#lib/money/money.rb:404
   def hash; end
 
   # Common inspect function
   #
   # @return [String]
   #
-  # pkg:gem/money#lib/money/money.rb:427
+  # pkg:gem/money#lib/money/money.rb:421
   def inspect; end
 
   # Round the monetary amount to smallest unit of coinage.
@@ -241,7 +242,7 @@ class Money
   #
   # @see Money.default_infinite_precision
   #
-  # pkg:gem/money#lib/money/money.rb:602
+  # pkg:gem/money#lib/money/money.rb:598
   def round(rounding_mode = T.unsafe(nil), rounding_precision = T.unsafe(nil)); end
 
   # Round a given amount of money to the nearest possible amount in cash value. For
@@ -257,7 +258,7 @@ class Money
   # pkg:gem/money#lib/money/money.rb:71
   def round_to_nearest_cash_value; end
 
-  # pkg:gem/money#lib/money/money.rb:587
+  # pkg:gem/money#lib/money/money.rb:583
   def split(parts); end
 
   # Uses +Currency#symbol+. If +nil+ is returned, defaults to "¤".
@@ -267,14 +268,14 @@ class Money
   # @example
   #   Money.new(100, "USD").symbol #=> "$"
   #
-  # pkg:gem/money#lib/money/money.rb:420
+  # pkg:gem/money#lib/money/money.rb:414
   def symbol; end
 
   # Returns a thousands separator according to the locale
   #
   # @return [String]
   #
-  # pkg:gem/money#lib/money/money.rb:621
+  # pkg:gem/money#lib/money/money.rb:617
   def thousands_separator; end
 
   # Return the amount of money as a BigDecimal.
@@ -284,7 +285,7 @@ class Money
   # @example
   #   Money.us_dollar(1_00).to_d #=> BigDecimal("1.00")
   #
-  # pkg:gem/money#lib/money/money.rb:450
+  # pkg:gem/money#lib/money/money.rb:444
   def to_d; end
 
   # Return the amount of money as a float. Floating points cannot guarantee
@@ -297,7 +298,7 @@ class Money
   # @example
   #   Money.us_dollar(100).to_f #=> 1.0
   #
-  # pkg:gem/money#lib/money/money.rb:473
+  # pkg:gem/money#lib/money/money.rb:467
   def to_f; end
 
   # Return the amount of money as a Integer.
@@ -307,14 +308,14 @@ class Money
   # @example
   #   Money.us_dollar(1_00).to_i #=> 1
   #
-  # pkg:gem/money#lib/money/money.rb:460
+  # pkg:gem/money#lib/money/money.rb:454
   def to_i; end
 
   # Conversion to +self+.
   #
   # @return [self]
   #
-  # pkg:gem/money#lib/money/money.rb:495
+  # pkg:gem/money#lib/money/money.rb:489
   def to_money(given_currency = T.unsafe(nil)); end
 
   # Round a given amount of money to the nearest possible money in cash value.
@@ -334,7 +335,7 @@ class Money
   # @example
   #   Money.ca_dollar(100).to_s #=> "1.00"
   #
-  # pkg:gem/money#lib/money/money.rb:437
+  # pkg:gem/money#lib/money/money.rb:431
   def to_s; end
 
   # Returns a new Money instance in a given currency leaving the amount intact
@@ -344,18 +345,18 @@ class Money
   #
   # @return [self]
   #
-  # pkg:gem/money#lib/money/money.rb:483
+  # pkg:gem/money#lib/money/money.rb:477
   def with_currency(new_currency); end
 
   private
 
-  # pkg:gem/money#lib/money/money.rb:645
+  # pkg:gem/money#lib/money/money.rb:641
   def as_d(num); end
 
-  # pkg:gem/money#lib/money/money.rb:661
+  # pkg:gem/money#lib/money/money.rb:657
   def locale_backend; end
 
-  # pkg:gem/money#lib/money/money.rb:653
+  # pkg:gem/money#lib/money/money.rb:649
   def return_value(value); end
 
   class << self
@@ -370,7 +371,7 @@ class Money
     # @example
     #   Money.add_rate("USD", "CAD", 1.25) #=> 1.25
     #
-    # pkg:gem/money#lib/money/money.rb:293
+    # pkg:gem/money#lib/money/money.rb:291
     def add_rate(from_currency, to_currency, rate); end
 
     # @!attribute [rw] default_bank
@@ -425,7 +426,7 @@ class Money
     #
     #    @see Money#eql
     #
-    # pkg:gem/money#lib/money/money.rb:161
+    # pkg:gem/money#lib/money/money.rb:160
     def conversion_precision; end
 
     # @!attribute [rw] default_bank
@@ -480,28 +481,32 @@ class Money
     #
     #    @see Money#eql
     #
-    # pkg:gem/money#lib/money/money.rb:161
+    # pkg:gem/money#lib/money/money.rb:160
     def conversion_precision=(_arg0); end
 
     # Modified to support thread-local bank override
     #
-    # pkg:gem/money#lib/money/money.rb:187
+    # pkg:gem/money#lib/money/money.rb:188
     def default_bank; end
 
     # Modified to support thread-local bank override
     #
-    # pkg:gem/money#lib/money/money.rb:166
+    # pkg:gem/money#lib/money/money.rb:165
     def default_bank=(_arg0); end
 
     # @!attribute default_currency
     #   @return [Money::Currency] The default currency, which is used when
     #     +Money.new+ is called without an explicit currency argument.
     #
-    # pkg:gem/money#lib/money/money.rb:172
+    # pkg:gem/money#lib/money/money.rb:177
     def default_currency; end
 
-    # pkg:gem/money#lib/money/money.rb:182
-    def default_currency=(currency); end
+    # @!attribute default_currency
+    #   @return [Money::Currency] The default currency, which is used when
+    #     +Money.new+ is called without an explicit currency argument.
+    #
+    # pkg:gem/money#lib/money/money.rb:165
+    def default_currency=(_arg0); end
 
     # @!attribute [rw] default_bank
     #   Used to set a default bank for currency exchange.
@@ -555,7 +560,7 @@ class Money
     #
     #    @see Money#eql
     #
-    # pkg:gem/money#lib/money/money.rb:161
+    # pkg:gem/money#lib/money/money.rb:160
     def default_formatting_rules; end
 
     # @!attribute [rw] default_bank
@@ -610,7 +615,7 @@ class Money
     #
     #    @see Money#eql
     #
-    # pkg:gem/money#lib/money/money.rb:161
+    # pkg:gem/money#lib/money/money.rb:160
     def default_formatting_rules=(_arg0); end
 
     # @!attribute [rw] default_bank
@@ -665,7 +670,7 @@ class Money
     #
     #    @see Money#eql
     #
-    # pkg:gem/money#lib/money/money.rb:161
+    # pkg:gem/money#lib/money/money.rb:160
     def default_infinite_precision; end
 
     # @!attribute [rw] default_bank
@@ -720,13 +725,13 @@ class Money
     #
     #    @see Money#eql
     #
-    # pkg:gem/money#lib/money/money.rb:161
+    # pkg:gem/money#lib/money/money.rb:160
     def default_infinite_precision=(_arg0); end
 
     # Sets the default bank to be a SingleCurrency bank that raises on
     # currency exchange. Useful when apps operate in a single currency at a time.
     #
-    # pkg:gem/money#lib/money/money.rb:299
+    # pkg:gem/money#lib/money/money.rb:297
     def disallow_currency_conversion!; end
 
     # Creates a new Money object of value given in the +unit+ of the given
@@ -745,41 +750,45 @@ class Money
     #
     # @see #initialize
     #
-    # pkg:gem/money#lib/money/money.rb:318
+    # pkg:gem/money#lib/money/money.rb:316
     def from_amount(amount, currency = T.unsafe(nil), options = T.unsafe(nil)); end
 
-    # pkg:gem/money#lib/money/money.rb:339
+    # pkg:gem/money#lib/money/money.rb:171
     def from_cents(*_arg0); end
 
     # DEPRECATED.
     #
     # @see Money.from_amount
     #
-    # pkg:gem/money#lib/money/money.rb:331
+    # pkg:gem/money#lib/money/money.rb:329
     def from_dollars(amount, currency = T.unsafe(nil), options = T.unsafe(nil)); end
 
-    # pkg:gem/money#lib/money/money.rb:247
+    # pkg:gem/money#lib/money/money.rb:243
     def inherited(base); end
 
-    # pkg:gem/money#lib/money/money.rb:165
+    # pkg:gem/money#lib/money/money.rb:164
     def locale_backend; end
 
-    # pkg:gem/money#lib/money/money.rb:217
+    # pkg:gem/money#lib/money/money.rb:218
     def locale_backend=(value); end
 
     # Use this to return the rounding mode.
     #
     # @return [BigDecimal::ROUND_MODE] rounding mode
-    #
-    # pkg:gem/money#lib/money/money.rb:256
-    def rounding_mode; end
-
     # @attr_writer rounding_mode Use this to specify the rounding mode
     #
-    # pkg:gem/money#lib/money/money.rb:222
-    def rounding_mode=(new_rounding_mode); end
+    # pkg:gem/money#lib/money/money.rb:254
+    def rounding_mode; end
 
-    # pkg:gem/money#lib/money/money.rb:226
+    # Use this to return the rounding mode.
+    #
+    # @return [BigDecimal::ROUND_MODE] rounding mode
+    # @attr_writer rounding_mode Use this to specify the rounding mode
+    #
+    # pkg:gem/money#lib/money/money.rb:169
+    def rounding_mode=(_arg0); end
+
+    # pkg:gem/money#lib/money/money.rb:222
     def setup_defaults; end
 
     # @!attribute [rw] default_bank
@@ -834,7 +843,7 @@ class Money
     #
     #    @see Money#eql
     #
-    # pkg:gem/money#lib/money/money.rb:161
+    # pkg:gem/money#lib/money/money.rb:160
     def strict_eql_compare; end
 
     # @!attribute [rw] default_bank
@@ -889,7 +898,7 @@ class Money
     #
     #    @see Money#eql
     #
-    # pkg:gem/money#lib/money/money.rb:161
+    # pkg:gem/money#lib/money/money.rb:160
     def strict_eql_compare=(_arg0); end
 
     # Thread-safe bank switching method
@@ -904,7 +913,7 @@ class Money
     #     Money.new(100, "USD").exchange_to("EUR")
     #   end
     #
-    # pkg:gem/money#lib/money/money.rb:209
+    # pkg:gem/money#lib/money/money.rb:210
     def with_bank(bank); end
 
     # Temporarily changes the rounding mode in a given block.
@@ -921,7 +930,7 @@ class Money
     #     Money.new(1200) * BigDecimal('0.029')
     #   end
     #
-    # pkg:gem/money#lib/money/money.rb:275
+    # pkg:gem/money#lib/money/money.rb:273
     def with_rounding_mode(mode); end
   end
 end
@@ -936,7 +945,7 @@ class Money::Allocation
     # @param number [Numeric, BigDecimal, Rational] The number to convert.
     # @return [BigDecimal] The converted number as a BigDecimal.
     #
-    # pkg:gem/money#lib/money/money/allocation.rb:77
+    # pkg:gem/money#lib/money/money/allocation.rb:85
     def convert_to_big_decimal(number); end
 
     # Allocates a specified amount into parts based on their proportions or distributes
@@ -961,6 +970,18 @@ class Money::Allocation
     #
     # pkg:gem/money#lib/money/money/allocation.rb:24
     def generate(amount, parts, decimal_cutoff = T.unsafe(nil)); end
+
+    private
+
+    # Computes a single part of the allocation.
+    #
+    # The exact quotient is computed first (so it is never prematurely floored for
+    # integer inputs) and then truncated towards zero or rounded, matching the
+    # documented behaviour where left-over goes to the parts listed first for both
+    # positive and negative amounts.
+    #
+    # pkg:gem/money#lib/money/money/allocation.rb:68
+    def split_part(remaining_amount, part, parts_sum, decimal_cutoff); end
   end
 end
 
@@ -974,8 +995,8 @@ module Money::Arithmetic
   #
   # @see #modulo
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:280
-  def %(val); end
+  # pkg:gem/money#lib/money/money/arithmetic.rb:289
+  def %(other); end
 
   # Multiplies the monetary value with the given number and returns a new
   # +Money+ object with this monetary value and the same currency.
@@ -991,13 +1012,13 @@ module Money::Arithmetic
   # @example
   #   Money.new(100) * 2 #=> #<Money @fractional=200>
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:175
-  def *(value); end
+  # pkg:gem/money#lib/money/money/arithmetic.rb:180
+  def *(other); end
 
-  # pkg:gem/money#lib/money/money/arithmetic.rb:143
+  # pkg:gem/money#lib/money/money/arithmetic.rb:146
   def +(other); end
 
-  # pkg:gem/money#lib/money/money/arithmetic.rb:143
+  # pkg:gem/money#lib/money/money/arithmetic.rb:146
   def -(other); end
 
   # Returns a money object with changed polarity.
@@ -1025,8 +1046,8 @@ module Money::Arithmetic
   #   Money.new(100) / 10            #=> #<Money @fractional=10>
   #   Money.new(100) / Money.new(10) #=> 10.0
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:199
-  def /(value); end
+  # pkg:gem/money#lib/money/money/arithmetic.rb:204
+  def /(other); end
 
   # Compares two Money objects. If money objects have a different currency it
   # will attempt to convert the currency.
@@ -1043,7 +1064,7 @@ module Money::Arithmetic
   # Uses Comparable's implementation but raises ArgumentError if non-zero
   # numeric value is given.
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:83
+  # pkg:gem/money#lib/money/money/arithmetic.rb:85
   def ==(other); end
 
   # Return absolute value of self as a new Money object.
@@ -1053,7 +1074,7 @@ module Money::Arithmetic
   # @example
   #   Money.new(-100).abs #=> #<Money @fractional=100>
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:310
+  # pkg:gem/money#lib/money/money/arithmetic.rb:318
   def abs; end
 
   # Used to make Money instance handle the operations when arguments order is reversed
@@ -1062,7 +1083,7 @@ module Money::Arithmetic
   # @example
   #   2 * Money.new(10) #=> #<Money @fractional=20>
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:342
+  # pkg:gem/money#lib/money/money/arithmetic.rb:350
   def coerce(other); end
 
   # Synonym for +#/+.
@@ -1074,7 +1095,7 @@ module Money::Arithmetic
   #
   # @see #/
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:222
+  # pkg:gem/money#lib/money/money/arithmetic.rb:229
   def div(value); end
 
   # Divide money by money or fixnum and return array containing quotient and
@@ -1088,7 +1109,7 @@ module Money::Arithmetic
   #   Money.new(100).divmod(9)            #=> [#<Money @fractional=11>, #<Money @fractional=1>]
   #   Money.new(100).divmod(Money.new(9)) #=> [11, #<Money @fractional=1>]
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:236
+  # pkg:gem/money#lib/money/money/arithmetic.rb:243
   def divmod(val); end
 
   # Checks whether two Money objects have the same currency and the same
@@ -1109,7 +1130,7 @@ module Money::Arithmetic
   # @see Money.strict_eql_compare
   #
   # pkg:gem/money#lib/money/money/arithmetic.rb:40
-  def eql?(other_money); end
+  def eql?(other); end
 
   # Equivalent to +self.divmod(val)[1]+
   #
@@ -1121,7 +1142,7 @@ module Money::Arithmetic
   #   Money.new(100).modulo(9)            #=> #<Money @fractional=1>
   #   Money.new(100).modulo(Money.new(9)) #=> #<Money @fractional=1>
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:269
+  # pkg:gem/money#lib/money/money/arithmetic.rb:278
   def modulo(val); end
 
   # Test if the amount is negative. Returns +true+ if the money amount is
@@ -1134,7 +1155,7 @@ module Money::Arithmetic
   #   Money.new(0).negative?  #=> false
   #   Money.new(1).negative?  #=> false
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:112
+  # pkg:gem/money#lib/money/money/arithmetic.rb:115
   def negative?; end
 
   # Test if the money amount is non-zero. Returns this money object if it is
@@ -1146,7 +1167,7 @@ module Money::Arithmetic
   #   Money.new(100).nonzero? #=> #<Money @fractional=100>
   #   Money.new(0).nonzero?   #=> nil
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:333
+  # pkg:gem/money#lib/money/money/arithmetic.rb:341
   def nonzero?; end
 
   # Test if the amount is positive. Returns +true+ if the money amount is
@@ -1159,7 +1180,7 @@ module Money::Arithmetic
   #   Money.new(0).positive?  #=> false
   #   Money.new(-1).positive? #=> false
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:99
+  # pkg:gem/money#lib/money/money/arithmetic.rb:102
   def positive?; end
 
   # If different signs +self.modulo(val) - val+ otherwise +self.modulo(val)+
@@ -1171,7 +1192,7 @@ module Money::Arithmetic
   # @example
   #   Money.new(100).remainder(9) #=> #<Money @fractional=1>
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:292
+  # pkg:gem/money#lib/money/money/arithmetic.rb:301
   def remainder(val); end
 
   # Proxy #zero? method to skip unnecessary typecasts. See #- and #+.
@@ -1183,15 +1204,15 @@ module Money::Arithmetic
   #   Money.new(100).zero? #=> false
   #   Money.new(0).zero?   #=> true
   #
-  # pkg:gem/money#lib/money/money/arithmetic.rb:321
+  # pkg:gem/money#lib/money/money/arithmetic.rb:329
   def zero?; end
 
   private
 
-  # pkg:gem/money#lib/money/money/arithmetic.rb:244
+  # pkg:gem/money#lib/money/money/arithmetic.rb:251
   def divmod_money(val); end
 
-  # pkg:gem/money#lib/money/money/arithmetic.rb:252
+  # pkg:gem/money#lib/money/money/arithmetic.rb:260
   def divmod_other(val); end
 end
 
@@ -1257,7 +1278,7 @@ module Money::Bank; end
 #  +Money::Bank+ class. You can also override +#setup+ instead of
 #  +#initialize+ to setup initial variables, etc.
 #
-# pkg:gem/money#lib/money/bank/base.rb:42
+# pkg:gem/money#lib/money/bank/base.rb:40
 class Money::Bank::Base
   # Initializes a new +Money::Bank::Base+ object. An optional block can be
   # passed to dictate the rounding method that +#exchange_with+ can use.
@@ -1276,7 +1297,7 @@ class Money::Bank::Base
   #     n.floor
   #   } #=> #<Money::Bank::Base @round_method=#<Proc>>
   #
-  # pkg:gem/money#lib/money/bank/base.rb:72
+  # pkg:gem/money#lib/money/bank/base.rb:69
   def initialize(&block); end
 
   # Exchanges the given +Money+ object to a new +Money+ object in
@@ -1298,14 +1319,14 @@ class Money::Bank::Base
   #
   # @return [Money]
   #
-  # pkg:gem/money#lib/money/bank/base.rb:105
-  def exchange_with(from, to_currency, &block); end
+  # pkg:gem/money#lib/money/bank/base.rb:101
+  def exchange_with(from, to_currency, &); end
 
   # The rounding method to use when exchanging rates.
   #
   # @return [Proc]
   #
-  # pkg:gem/money#lib/money/bank/base.rb:54
+  # pkg:gem/money#lib/money/bank/base.rb:51
   def rounding_method; end
 
   # Given two currency strings or object, checks whether they're both the
@@ -1325,7 +1346,7 @@ class Money::Bank::Base
   #   same_currency?("usd", Currency.new("USD"))   #=> true
   #   same_currency?("usd", "USD")                #=> true
   #
-  # pkg:gem/money#lib/money/bank/base.rb:125
+  # pkg:gem/money#lib/money/bank/base.rb:121
   def same_currency?(currency1, currency2); end
 
   # Called after initialize. Subclasses can use this method to setup
@@ -1336,7 +1357,7 @@ class Money::Bank::Base
   #
   # @return [self]
   #
-  # pkg:gem/money#lib/money/bank/base.rb:84
+  # pkg:gem/money#lib/money/bank/base.rb:81
   def setup; end
 
   class << self
@@ -1344,7 +1365,7 @@ class Money::Bank::Base
     #
     # @return [Money::Bank::Base]
     #
-    # pkg:gem/money#lib/money/bank/base.rb:47
+    # pkg:gem/money#lib/money/bank/base.rb:44
     def instance; end
   end
 end
@@ -1357,7 +1378,7 @@ class Money::Bank::DifferentCurrencyError < ::Money::Bank::Error; end
 # The lowest Money::Bank error class.
 # All Money::Bank errors should inherit from it.
 #
-# pkg:gem/money#lib/money/bank/base.rb:10
+# pkg:gem/money#lib/money/bank/base.rb:9
 class Money::Bank::Error < ::StandardError; end
 
 # Class to ensure client code is operating in a single currency
@@ -1373,14 +1394,14 @@ class Money::Bank::SingleCurrency < ::Money::Bank::Base
   # Raises a DifferentCurrencyError to remove possibility of accidentally
   # exchanging currencies
   #
-  # pkg:gem/money#lib/money/bank/single_currency.rb:21
-  def exchange_with(from, to_currency, &block); end
+  # pkg:gem/money#lib/money/bank/single_currency.rb:20
+  def exchange_with(from, to_currency, &); end
 end
 
 # Raised when the bank doesn't know about the conversion rate
 # for specified currencies.
 #
-# pkg:gem/money#lib/money/bank/base.rb:15
+# pkg:gem/money#lib/money/bank/base.rb:14
 class Money::Bank::UnknownRate < ::Money::Bank::Error; end
 
 # Thrown when an unknown rate format is requested.
@@ -1431,8 +1452,8 @@ class Money::Bank::VariableExchange < ::Money::Bank::Base
   # @yield [n] Optional block to use when rounding after exchanging one
   #  currency for another. See +Money::bank::base+
   #
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:61
-  def initialize(st = T.unsafe(nil), &block); end
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:60
+  def initialize(store = T.unsafe(nil), &); end
 
   # Registers a conversion rate and returns it (uses +#set_rate+).
   # Delegates to +Money::RatesStore::Memory+
@@ -1448,14 +1469,14 @@ class Money::Bank::VariableExchange < ::Money::Bank::Base
   #   bank.add_rate("USD", "CAD", 1.24515)
   #   bank.add_rate("CAD", "USD", 0.803115)
   #
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:160
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:157
   def add_rate(from, to, rate); end
 
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:129
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:126
   def calculate_fractional(from, to_currency); end
 
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:136
-  def exchange(fractional, rate, &block); end
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:133
+  def exchange(fractional, rate, &); end
 
   # Exchanges the given +Money+ object to a new +Money+ object in
   # +to_currency+.
@@ -1489,8 +1510,8 @@ class Money::Bank::VariableExchange < ::Money::Bank::Base
   #   # Exchange 100 CAD to USD:
   #   bank.exchange_with(c2, "USD") #=> #<Money fractional:8031 currency:USD>
   #
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:111
-  def exchange_with(from, to_currency, &block); end
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:110
+  def exchange_with(from, to_currency, &); end
 
   # Return the known rates as a string in the format specified. If +file+
   # is given will also write the string out to the file specified.
@@ -1512,8 +1533,8 @@ class Money::Bank::VariableExchange < ::Money::Bank::Base
   #   s = bank.export_rates(:json)
   #   s #=> "{\"USD_TO_CAD\":1.24515,\"CAD_TO_USD\":0.803115}"
   #
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:223
-  def export_rates(format, file = T.unsafe(nil), opts = T.unsafe(nil)); end
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:220
+  def export_rates(format, file = T.unsafe(nil), _opts = T.unsafe(nil)); end
 
   # Retrieve the rate for the given currencies.
   # data access.
@@ -1533,15 +1554,15 @@ class Money::Bank::VariableExchange < ::Money::Bank::Base
   #   bank.get_rate("USD", "CAD") #=> 1.24515
   #   bank.get_rate("CAD", "USD") #=> 0.803115
   #
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:200
-  def get_rate(from, to, opts = T.unsafe(nil)); end
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:197
+  def get_rate(from, to, _opts = T.unsafe(nil)); end
 
-  # Loads rates provided in +s+ given the specified format. Available
+  # Loads rates provided in +string+ given the specified format. Available
   # formats are +:json+, +:ruby+ and +:yaml+.
   # Delegates to +Money::RatesStore::Memory+
   #
-  # @param [Symbol] format The format of +s+.
-  # @param [String] s The rates string.
+  # @param [Symbol] format The format of +string+.
+  # @param [String] string The rates string.
   # @param [Hash] opts Options hash to set special parameters. Backwards compatibility only.
   #
   # @return [self]
@@ -1549,28 +1570,28 @@ class Money::Bank::VariableExchange < ::Money::Bank::Base
   # @raise +Money::Bank::UnknownRateFormat+ if format is unknown.
   #
   # @example
-  #   s = "{\"USD_TO_CAD\":1.24515,\"CAD_TO_USD\":0.803115}"
+  #   string = "{\"USD_TO_CAD\":1.24515,\"CAD_TO_USD\":0.803115}"
   #   bank = Money::Bank::VariableExchange.new
-  #   bank.import_rates(:json, s)
+  #   bank.import_rates(:json, string)
   #
   #   bank.get_rate("USD", "CAD") #=> 1.24515
   #   bank.get_rate("CAD", "USD") #=> 0.803115
   #
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:263
-  def import_rates(format, s, opts = T.unsafe(nil)); end
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:260
+  def import_rates(format, string, _opts = T.unsafe(nil)); end
 
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:70
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:69
   def marshal_dump; end
 
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:74
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:73
   def marshal_load(arr); end
 
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:47
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:46
   def mutex; end
 
   # This should be deprecated.
   #
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:238
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:235
   def rates; end
 
   # Set the rate for the given currencies.
@@ -1589,22 +1610,22 @@ class Money::Bank::VariableExchange < ::Money::Bank::Base
   #   bank.set_rate("USD", "CAD", 1.24515)
   #   bank.set_rate("CAD", "USD", 0.803115)
   #
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:179
-  def set_rate(from, to, rate, opts = T.unsafe(nil)); end
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:176
+  def set_rate(from, to, rate, _opts = T.unsafe(nil)); end
 
-  # pkg:gem/money#lib/money/bank/variable_exchange.rb:66
+  # pkg:gem/money#lib/money/bank/variable_exchange.rb:65
   def store; end
 end
 
-# pkg:gem/money#lib/money/bank/variable_exchange.rb:52
+# pkg:gem/money#lib/money/bank/variable_exchange.rb:51
 Money::Bank::VariableExchange::FORMAT_SERIALIZERS = T.let(T.unsafe(nil), Hash)
 
 # Available formats for importing/exporting rates.
 #
-# pkg:gem/money#lib/money/bank/variable_exchange.rb:50
+# pkg:gem/money#lib/money/bank/variable_exchange.rb:49
 Money::Bank::VariableExchange::RATE_FORMATS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/money#lib/money/bank/variable_exchange.rb:51
+# pkg:gem/money#lib/money/bank/variable_exchange.rb:50
 Money::Bank::VariableExchange::SERIALIZER_SEPARATOR = T.let(T.unsafe(nil), String)
 
 # pkg:gem/money#lib/money/money/constructors.rb:4
@@ -1621,7 +1642,7 @@ module Money::Constructors
   #   n.cents    #=> 100
   #   n.currency #=> #<Money::Currency id: cad>
   #
-  # pkg:gem/money#lib/money/money/constructors.rb:31
+  # pkg:gem/money#lib/money/money/constructors.rb:30
   def ca_dollar(cents); end
 
   # pkg:gem/money#lib/money/money/constructors.rb:34
@@ -1636,7 +1657,7 @@ module Money::Constructors
   # @example
   #   Money.empty #=> #<Money @fractional=0>
   #
-  # pkg:gem/money#lib/money/money/constructors.rb:14
+  # pkg:gem/money#lib/money/money/constructors.rb:13
   def empty(currency = T.unsafe(nil)); end
 
   # pkg:gem/money#lib/money/money/constructors.rb:67
@@ -1653,7 +1674,7 @@ module Money::Constructors
   #   n.cents    #=> 100
   #   n.currency #=> #<Money::Currency id: eur>
   #
-  # pkg:gem/money#lib/money/money/constructors.rb:64
+  # pkg:gem/money#lib/money/money/constructors.rb:63
   def euro(cents); end
 
   # pkg:gem/money#lib/money/money/constructors.rb:83
@@ -1670,7 +1691,7 @@ module Money::Constructors
   #   n.fractional    #=> 100
   #   n.currency #=> #<Money::Currency id: gbp>
   #
-  # pkg:gem/money#lib/money/money/constructors.rb:80
+  # pkg:gem/money#lib/money/money/constructors.rb:79
   def pound_sterling(pence); end
 
   # Creates a new Money object of the given value, using the American dollar
@@ -1685,7 +1706,7 @@ module Money::Constructors
   #   n.cents    #=> 100
   #   n.currency #=> #<Money::Currency id: usd>
   #
-  # pkg:gem/money#lib/money/money/constructors.rb:48
+  # pkg:gem/money#lib/money/money/constructors.rb:47
   def us_dollar(cents); end
 
   # pkg:gem/money#lib/money/money/constructors.rb:51
@@ -1716,7 +1737,7 @@ class Money::Currency
   # @example
   #   Money::Currency.new(:usd) #=> #<Money::Currency id: usd ...>
   #
-  # pkg:gem/money#lib/money/currency.rb:290
+  # pkg:gem/money#lib/money/currency.rb:295
   def initialize(id); end
 
   # Compares +self+ with +other_currency+ against the value of +priority+
@@ -1733,8 +1754,8 @@ class Money::Currency
   #   c2 <=> c1 #=> -1
   #   c1 <=> c1 #=> 0
   #
-  # pkg:gem/money#lib/money/currency.rb:308
-  def <=>(other_currency); end
+  # pkg:gem/money#lib/money/currency.rb:313
+  def <=>(other); end
 
   # Compares +self+ with +other_currency+ and returns +true+ if the are the
   # same or if their +id+ attributes match.
@@ -1749,8 +1770,8 @@ class Money::Currency
   #   c1 == c1 #=> true
   #   c1 == c2 #=> false
   #
-  # pkg:gem/money#lib/money/currency.rb:331
-  def ==(other_currency); end
+  # pkg:gem/money#lib/money/currency.rb:336
+  def ==(other); end
 
   # Returns true if a subunit is cents-based.
   #
@@ -1759,14 +1780,14 @@ class Money::Currency
   # @example
   #  Money::Currency.new(:usd).cents_based?
   #
-  # pkg:gem/money#lib/money/currency.rb:441
+  # pkg:gem/money#lib/money/currency.rb:451
   def cents_based?; end
 
   # Returns currency symbol or iso code for currencies with no symbol.
   #
   # @return [String]
   #
-  # pkg:gem/money#lib/money/currency.rb:415
+  # pkg:gem/money#lib/money/currency.rb:425
   def code; end
 
   # @!attribute [r] id
@@ -1806,13 +1827,13 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def decimal_mark; end
 
-  # pkg:gem/money#lib/money/currency.rb:454
+  # pkg:gem/money#lib/money/currency.rb:464
   def decimal_places; end
 
-  # pkg:gem/money#lib/money/currency.rb:278
+  # pkg:gem/money#lib/money/currency.rb:283
   def delimiter; end
 
   # @!attribute [r] id
@@ -1852,10 +1873,10 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def disambiguate_symbol; end
 
-  # pkg:gem/money#lib/money/currency.rb:279
+  # pkg:gem/money#lib/money/currency.rb:284
   def eql?(_arg0); end
 
   # Returns the relation between subunit and unit as a base 10 exponent.
@@ -1865,7 +1886,7 @@ class Money::Currency
   #
   # @return [Integer]
   #
-  # pkg:gem/money#lib/money/currency.rb:451
+  # pkg:gem/money#lib/money/currency.rb:461
   def exponent; end
 
   # @!attribute [r] id
@@ -1905,7 +1926,7 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def format; end
 
   # Returns a Integer hash value based on the +id+ attribute in order to use
@@ -1916,7 +1937,7 @@ class Money::Currency
   # @example
   #   Money::Currency.new(:usd).hash #=> 428936
   #
-  # pkg:gem/money#lib/money/currency.rb:352
+  # pkg:gem/money#lib/money/currency.rb:347
   def hash; end
 
   # @!attribute [r] id
@@ -1956,7 +1977,7 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def html_entity; end
 
   # @!attribute [r] id
@@ -1996,7 +2017,7 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def id; end
 
   # Returns a human readable representation.
@@ -2006,7 +2027,7 @@ class Money::Currency
   # @example
   #   Money::Currency.new(:usd) #=> #<Currency id: usd ...>
   #
-  # pkg:gem/money#lib/money/currency.rb:362
+  # pkg:gem/money#lib/money/currency.rb:357
   def inspect; end
 
   # Returns true if a code currency is ISO.
@@ -2016,7 +2037,7 @@ class Money::Currency
   # @example
   #   Money::Currency.new(:usd).iso?
   #
-  # pkg:gem/money#lib/money/currency.rb:430
+  # pkg:gem/money#lib/money/currency.rb:440
   def iso?; end
 
   # @!attribute [r] id
@@ -2056,7 +2077,7 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def iso_code; end
 
   # @!attribute [r] id
@@ -2096,7 +2117,7 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def iso_numeric; end
 
   # @!attribute [r] id
@@ -2136,7 +2157,7 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def name; end
 
   # @!attribute [r] id
@@ -2176,10 +2197,10 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def priority; end
 
-  # pkg:gem/money#lib/money/currency.rb:277
+  # pkg:gem/money#lib/money/currency.rb:282
   def separator; end
 
   # @!attribute [r] id
@@ -2219,7 +2240,7 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def smallest_denomination; end
 
   # @!attribute [r] id
@@ -2259,7 +2280,7 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def subunit; end
 
   # @!attribute [r] id
@@ -2299,7 +2320,7 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def subunit_to_unit; end
 
   # @!attribute [r] id
@@ -2339,7 +2360,7 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def symbol; end
 
   # @!attribute [r] id
@@ -2379,10 +2400,10 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def symbol_first; end
 
-  # pkg:gem/money#lib/money/currency.rb:419
+  # pkg:gem/money#lib/money/currency.rb:429
   def symbol_first?; end
 
   # @!attribute [r] id
@@ -2422,14 +2443,14 @@ class Money::Currency
   #   @return [Integer] Smallest amount of cash possible (in the subunit of
   #     this currency)
   #
-  # pkg:gem/money#lib/money/currency.rb:273
+  # pkg:gem/money#lib/money/currency.rb:278
   def thousands_separator; end
 
   # Conversion to +self+.
   #
   # @return [self]
   #
-  # pkg:gem/money#lib/money/currency.rb:408
+  # pkg:gem/money#lib/money/currency.rb:418
   def to_currency; end
 
   # Returns a string representation corresponding to the upcase +id+
@@ -2444,7 +2465,7 @@ class Money::Currency
   #   Money::Currency.new(:usd).to_s #=> "USD"
   #   Money::Currency.new(:eur).to_s #=> "EUR"
   #
-  # pkg:gem/money#lib/money/currency.rb:377
+  # pkg:gem/money#lib/money/currency.rb:387
   def to_s; end
 
   # Returns a string representation corresponding to the upcase +id+
@@ -2456,7 +2477,7 @@ class Money::Currency
   #   Money::Currency.new(:usd).to_str #=> "USD"
   #   Money::Currency.new(:eur).to_str #=> "EUR"
   #
-  # pkg:gem/money#lib/money/currency.rb:389
+  # pkg:gem/money#lib/money/currency.rb:399
   def to_str; end
 
   # Returns a symbol representation corresponding to the upcase +id+
@@ -2468,19 +2489,19 @@ class Money::Currency
   #   Money::Currency.new(:usd).to_sym #=> :USD
   #   Money::Currency.new(:eur).to_sym #=> :EUR
   #
-  # pkg:gem/money#lib/money/currency.rb:401
+  # pkg:gem/money#lib/money/currency.rb:411
   def to_sym; end
 
   private
 
-  # pkg:gem/money#lib/money/currency.rb:335
+  # pkg:gem/money#lib/money/currency.rb:469
   def compare_ids(other_currency); end
 
-  # pkg:gem/money#lib/money/currency.rb:458
+  # pkg:gem/money#lib/money/currency.rb:480
   def initialize_data!; end
 
   class << self
-    # pkg:gem/money#lib/money/currency.rb:49
+    # pkg:gem/money#lib/money/currency.rb:48
     def _instances; end
 
     # List the currencies imported and registered
@@ -2493,8 +2514,8 @@ class Money::Currency
     # pkg:gem/money#lib/money/currency.rb:136
     def all; end
 
-    # pkg:gem/money#lib/money/currency.rb:209
-    def each; end
+    # pkg:gem/money#lib/money/currency.rb:213
+    def each(&); end
 
     # Lookup a currency with given +id+ an returns a +Currency+ instance on
     # success, +nil+ otherwise.
@@ -2508,7 +2529,7 @@ class Money::Currency
     #   Money::Currency.find(:eur) #=> #<Money::Currency id: eur ...>
     #   Money::Currency.find(:foo) #=> nil
     #
-    # pkg:gem/money#lib/money/currency.rb:64
+    # pkg:gem/money#lib/money/currency.rb:63
     def find(id); end
 
     # Lookup a currency with given +num+ as an ISO 4217 numeric and returns an
@@ -2524,7 +2545,7 @@ class Money::Currency
     #   Money::Currency.find_by_iso_numeric(51) #=> #<Money::Currency id: amd ...>
     #   Money::Currency.find_by_iso_numeric('001') #=> nil
     #
-    # pkg:gem/money#lib/money/currency.rb:83
+    # pkg:gem/money#lib/money/currency.rb:82
     def find_by_iso_numeric(num); end
 
     # Inherit a new currency from existing one
@@ -2532,10 +2553,10 @@ class Money::Currency
     # @param parent_iso_code [String] the international 3-letter code as defined
     # @param curr [Hash] See {register} method for hash structure
     #
-    # pkg:gem/money#lib/money/currency.rb:185
+    # pkg:gem/money#lib/money/currency.rb:186
     def inherit(parent_iso_code, curr); end
 
-    # pkg:gem/money#lib/money/currency.rb:40
+    # pkg:gem/money#lib/money/currency.rb:39
     def new(id); end
 
     # Register a new currency
@@ -2556,10 +2577,10 @@ class Money::Currency
     #   amounts
     # @option delimiter [String] character between each thousands place
     #
-    # pkg:gem/money#lib/money/currency.rb:173
+    # pkg:gem/money#lib/money/currency.rb:174
     def register(curr); end
 
-    # pkg:gem/money#lib/money/currency.rb:213
+    # pkg:gem/money#lib/money/currency.rb:217
     def reset!; end
 
     # We need a string-based validator before creating an unbounded number of
@@ -2569,7 +2590,7 @@ class Money::Currency
     #
     # @return [Set]
     #
-    # pkg:gem/money#lib/money/currency.rb:152
+    # pkg:gem/money#lib/money/currency.rb:153
     def stringified_keys; end
 
     # List of known currencies.
@@ -2595,7 +2616,7 @@ class Money::Currency
     # @return [Boolean] true if the currency previously existed, false
     #   if it didn't.
     #
-    # pkg:gem/money#lib/money/currency.rb:198
+    # pkg:gem/money#lib/money/currency.rb:200
     def unregister(curr); end
 
     # Wraps the object in a +Currency+ unless it's already a +Currency+
@@ -2617,13 +2638,13 @@ class Money::Currency
 
     private
 
-    # pkg:gem/money#lib/money/currency.rb:227
+    # pkg:gem/money#lib/money/currency.rb:232
     def clear_iso_numeric_cache; end
 
-    # pkg:gem/money#lib/money/currency.rb:221
+    # pkg:gem/money#lib/money/currency.rb:226
     def iso_numeric_index; end
 
-    # pkg:gem/money#lib/money/currency.rb:231
+    # pkg:gem/money#lib/money/currency.rb:236
     def stringify_keys; end
   end
 end
@@ -2631,7 +2652,7 @@ end
 # pkg:gem/money#lib/money/currency/heuristics.rb:5
 module Money::Currency::Heuristics
   # pkg:gem/money#lib/money/currency/heuristics.rb:6
-  def analyze(str); end
+  def analyze(_str); end
 end
 
 # pkg:gem/money#lib/money/currency/loader.rb:5
@@ -2657,20 +2678,20 @@ Money::Currency::Loader::DATA_PATH = T.let(T.unsafe(nil), String)
 # Thrown when a Currency has been registered without all the attributes
 # which are required for the current action.
 #
-# pkg:gem/money#lib/money/currency.rb:24
+# pkg:gem/money#lib/money/currency.rb:23
 class Money::Currency::MissingAttributeError < ::StandardError
-  # pkg:gem/money#lib/money/currency.rb:25
+  # pkg:gem/money#lib/money/currency.rb:24
   def initialize(method, currency, attribute); end
 end
 
 # Thrown when currency is not provided.
 #
-# pkg:gem/money#lib/money/currency.rb:37
+# pkg:gem/money#lib/money/currency.rb:36
 class Money::Currency::NoCurrency < ::ArgumentError; end
 
 # Thrown when an unknown currency is requested.
 #
-# pkg:gem/money#lib/money/currency.rb:34
+# pkg:gem/money#lib/money/currency.rb:33
 class Money::Currency::UnknownCurrency < ::ArgumentError; end
 
 # pkg:gem/money#lib/money/money/formatter.rb:6
@@ -2783,7 +2804,11 @@ class Money::Formatter
   #
   # @example
   #   Money.ca_dollar(570).format(html_wrap: true, with_currency: true)
-  #   #=> "<span class=\"money-currency-symbol\">$</span><span class=\"money-whole\">5</span><span class=\"money-decimal-mark\">.</span><span class=\"money-decimal\">70</span> <span class=\"money-currency\">CAD</span>"
+  #   #=> "<span class=\"money-currency-symbol\">$</span>" \
+  #       "<span class=\"money-whole\">5</span>" \
+  #       "<span class=\"money-decimal-mark\">.</span>" \
+  #       "<span class=\"money-decimal\">70</span> " \
+  #       "<span class=\"money-currency\">CAD</span>"
   #
   # @option rules [Boolean] :sign_before_symbol (false) Whether the sign should be
   #  before the currency symbol.
@@ -2811,7 +2836,7 @@ class Money::Formatter
   # @example
   #   Money.new(10000, "USD").format(disambiguate: false)   #=> "$100.00"
   #   Money.new(10000, "CAD").format(disambiguate: false)   #=> "$100.00"
-  #   Money.new(10000, "USD").format(disambiguate: true)    #=> "$100.00"
+  #   Money.new(10000, "USD").format(disambiguate: true)    #=> "US$100.00"
   #   Money.new(10000, "CAD").format(disambiguate: true)    #=> "C$100.00"
   #
   # @option rules [Boolean] :translate (true) `true` Checks for custom
@@ -2850,69 +2875,69 @@ class Money::Formatter
   #
   # @see Money.default_formatting_rules Money.default_formatting_rules for more information.
   #
-  # pkg:gem/money#lib/money/money/formatter.rb:186
+  # pkg:gem/money#lib/money/money/formatter.rb:190
   def initialize(money, *rules); end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:207
+  # pkg:gem/money#lib/money/money/formatter.rb:212
   def decimal_mark; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:211
+  # pkg:gem/money#lib/money/money/formatter.rb:216
   def delimiter; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:212
+  # pkg:gem/money#lib/money/money/formatter.rb:217
   def separator; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:199
+  # pkg:gem/money#lib/money/money/formatter.rb:204
   def thousands_separator; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:192
+  # pkg:gem/money#lib/money/money/formatter.rb:196
   def to_s; end
 
   private
 
-  # pkg:gem/money#lib/money/money/formatter.rb:268
+  # pkg:gem/money#lib/money/money/formatter.rb:273
   def append_currency_symbol(formatted_number); end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:241
+  # pkg:gem/money#lib/money/money/formatter.rb:246
   def append_sign(formatted_number); end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:216
+  # pkg:gem/money#lib/money/money/formatter.rb:221
   def currency; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:302
+  # pkg:gem/money#lib/money/money/formatter.rb:307
   def extract_whole_and_decimal_parts; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:315
+  # pkg:gem/money#lib/money/money/formatter.rb:319
   def format_decimal_part(value); end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:218
+  # pkg:gem/money#lib/money/money/formatter.rb:223
   def format_number; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:295
+  # pkg:gem/money#lib/money/money/formatter.rb:300
   def format_whole_part(value); end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:291
+  # pkg:gem/money#lib/money/money/formatter.rb:296
   def free_text; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:287
+  # pkg:gem/money#lib/money/money/formatter.rb:292
   def html_wrap(string, class_name); end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:329
+  # pkg:gem/money#lib/money/money/formatter.rb:333
   def lookup(key); end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:335
+  # pkg:gem/money#lib/money/money/formatter.rb:339
   def lookup_default(key); end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:216
+  # pkg:gem/money#lib/money/money/formatter.rb:221
   def money; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:216
+  # pkg:gem/money#lib/money/money/formatter.rb:221
   def rules; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:283
+  # pkg:gem/money#lib/money/money/formatter.rb:288
   def show_free_text?; end
 
-  # pkg:gem/money#lib/money/money/formatter.rb:339
+  # pkg:gem/money#lib/money/money/formatter.rb:343
   def symbol_value_from(rules); end
 end
 
@@ -2927,24 +2952,24 @@ class Money::FormattingRules
   # pkg:gem/money#lib/money/money/formatting_rules.rb:17
   def [](key); end
 
-  # pkg:gem/money#lib/money/money/formatting_rules.rb:21
+  # pkg:gem/money#lib/money/money/formatting_rules.rb:22
   def has_key?(key); end
 
   private
 
-  # pkg:gem/money#lib/money/money/formatting_rules.rb:27
+  # pkg:gem/money#lib/money/money/formatting_rules.rb:29
   def currency; end
 
-  # pkg:gem/money#lib/money/money/formatting_rules.rb:75
+  # pkg:gem/money#lib/money/money/formatting_rules.rb:77
   def default_format; end
 
-  # pkg:gem/money#lib/money/money/formatting_rules.rb:58
+  # pkg:gem/money#lib/money/money/formatting_rules.rb:60
   def default_formatting_rules; end
 
-  # pkg:gem/money#lib/money/money/formatting_rules.rb:83
+  # pkg:gem/money#lib/money/money/formatting_rules.rb:85
   def delimiter_pattern_rule(rules); end
 
-  # pkg:gem/money#lib/money/money/formatting_rules.rb:71
+  # pkg:gem/money#lib/money/money/formatting_rules.rb:73
   def determine_format; end
 
   # Cleans up formatting rules.
@@ -2953,10 +2978,10 @@ class Money::FormattingRules
   #
   # @return [Hash]
   #
-  # pkg:gem/money#lib/money/money/formatting_rules.rb:34
+  # pkg:gem/money#lib/money/money/formatting_rules.rb:36
   def normalize_formatting_rules(rules); end
 
-  # pkg:gem/money#lib/money/money/formatting_rules.rb:62
+  # pkg:gem/money#lib/money/money/formatting_rules.rb:64
   def translate_formatting_rules(rules); end
 end
 
@@ -2985,7 +3010,7 @@ class Money::LocaleBackend::I18n < ::Money::LocaleBackend::Base
   # pkg:gem/money#lib/money/locale_backend/i18n.rb:15
   def initialize; end
 
-  # pkg:gem/money#lib/money/locale_backend/i18n.rb:19
+  # pkg:gem/money#lib/money/locale_backend/i18n.rb:21
   def lookup(key, _); end
 end
 
@@ -3011,7 +3036,7 @@ module Money::RatesStore; end
 #   # iterates rates
 #   store.each_rate {|iso_from, iso_to, rate| puts "#{from} -> #{to}: #{rate}" }
 #
-# pkg:gem/money#lib/money/rates_store/memory.rb:17
+# pkg:gem/money#lib/money/rates_store/memory.rb:16
 class Money::RatesStore::Memory
   # Initializes a new +Money::RatesStore::Memory+ object.
   #
@@ -3019,7 +3044,7 @@ class Money::RatesStore::Memory
   # @option opts [Boolean] :without_mutex disables the usage of a mutex
   # @param [Hash] rates Optional initial exchange rate data.
   #
-  # pkg:gem/money#lib/money/rates_store/memory.rb:25
+  # pkg:gem/money#lib/money/rates_store/memory.rb:24
   def initialize(opts = T.unsafe(nil), rates = T.unsafe(nil)); end
 
   # Registers a conversion rate and returns it. Uses +Mutex+ to synchronize data access.
@@ -3035,7 +3060,7 @@ class Money::RatesStore::Memory
   #   store.add_rate("USD", "CAD", 1.24515)
   #   store.add_rate("CAD", "USD", 0.803115)
   #
-  # pkg:gem/money#lib/money/rates_store/memory.rb:43
+  # pkg:gem/money#lib/money/rates_store/memory.rb:42
   def add_rate(currency_iso_from, currency_iso_to, rate); end
 
   # Iterate over rate tuples (iso_from, iso_to, rate)
@@ -3051,8 +3076,8 @@ class Money::RatesStore::Memory
   #     puts [iso_from, iso_to, rate].join
   #   end
   #
-  # pkg:gem/money#lib/money/rates_store/memory.rb:93
-  def each_rate(&block); end
+  # pkg:gem/money#lib/money/rates_store/memory.rb:90
+  def each_rate(&); end
 
   # Retrieve the rate for the given currencies. Uses +Mutex+ to synchronize data access.
   # Delegates to +Money::RatesStore::Memory+
@@ -3068,23 +3093,23 @@ class Money::RatesStore::Memory
   #
   #   store.get_rate("USD", "CAD") #=> 1.24515
   #
-  # pkg:gem/money#lib/money/rates_store/memory.rb:62
+  # pkg:gem/money#lib/money/rates_store/memory.rb:61
   def get_rate(currency_iso_from, currency_iso_to); end
 
-  # pkg:gem/money#lib/money/rates_store/memory.rb:68
+  # pkg:gem/money#lib/money/rates_store/memory.rb:67
   def marshal_dump; end
 
   # Wraps block execution in a thread-safe transaction
   #
-  # pkg:gem/money#lib/money/rates_store/memory.rb:75
-  def transaction(&block); end
+  # pkg:gem/money#lib/money/rates_store/memory.rb:74
+  def transaction(&); end
 
   private
 
-  # pkg:gem/money#lib/money/rates_store/memory.rb:106
+  # pkg:gem/money#lib/money/rates_store/memory.rb:103
   def guard; end
 
-  # pkg:gem/money#lib/money/rates_store/memory.rb:106
+  # pkg:gem/money#lib/money/rates_store/memory.rb:103
   def options; end
 
   # Return the rate hashkey for the given currencies.
@@ -3097,14 +3122,14 @@ class Money::RatesStore::Memory
   # @example
   #   rate_key_for("USD", "CAD") #=> "USD_TO_CAD"
   #
-  # pkg:gem/money#lib/money/rates_store/memory.rb:117
+  # pkg:gem/money#lib/money/rates_store/memory.rb:114
   def rate_key_for(currency_iso_from, currency_iso_to); end
 
-  # pkg:gem/money#lib/money/rates_store/memory.rb:106
+  # pkg:gem/money#lib/money/rates_store/memory.rb:103
   def rates; end
 end
 
-# pkg:gem/money#lib/money/rates_store/memory.rb:18
+# pkg:gem/money#lib/money/rates_store/memory.rb:17
 Money::RatesStore::Memory::INDEX_KEY_SEPARATOR = T.let(T.unsafe(nil), String)
 
 # Raised when smallest denomination of a currency is not defined
