@@ -57,26 +57,86 @@ RuboCop::Cop::RSpecRails::AvoidSetupHook::MSG = T.let(T.unsafe(nil), String)
 # @example
 #   # bad
 #   Rails.root.join('spec', 'fixtures', 'files', 'example.pdf')
+#   Rails.root.join('spec/fixtures/files', 'example.pdf')
+#   Rails.root.join("spec/fixtures/files/#{name}.pdf")
+#   Rails.root.join('spec/fixtures/files/' + name)
+#   Rails.root.join('spec', 'fixtures') / 'files' / 'example.pdf'
+#   Rails.root / 'spec' / 'fixtures' / 'files' / 'example.pdf'
+#   File.join(Rails.root, 'spec', 'fixtures', 'files', 'example.pdf')
+#   "#{Rails.root}/spec/fixtures/files/example.pdf"
 #
 #   # good
 #   file_fixture('example.pdf')
+#   file_fixture("#{name}.pdf")
 #
-# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:19
+#   # good - configuring `file_fixture_path` itself
+#   config.file_fixture_path = Rails.root.join('spec/fixtures/files')
+#
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:30
 class RuboCop::Cop::RSpecRails::FileFixture < ::RuboCop::Cop::Base
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:31
-  def combined_fixture_path?(param0 = T.unsafe(nil)); end
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:58
+  def file_fixture_path_assignment?(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:24
-  def fixture_path?(param0 = T.unsafe(nil)); end
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:72
+  def on_dstr(node); end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:37
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:62
   def on_send(node); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:53
+  def path_extension(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:36
+  def rails_root_path(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:48
+  def rails_root_string(param0 = T.unsafe(nil)); end
+
+  private
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:93
+  def chained_segments(parent, node); end
+
+  # `'spec/fixtures/' + name`, including longer `+` chains.
+  #
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:132
+  def concatenation_text(node); end
+
+  # Follows `join` and `/` calls chained onto the node, collecting their
+  # arguments as further path segments.
+  #
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:85
+  def extend_path(node, segments); end
+
+  # The literal prefix of the path points inside `spec/fixtures`, or at
+  # `spec/fixtures` itself with dynamic segments after it.
+  #
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:101
+  def fixture_path?(prefix, dynamic); end
+
+  # Joins the leading literal text of the arguments and reports
+  # whether a non-literal part follows it.
+  #
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:110
+  def literal_prefix(arguments); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:142
+  def literal_run(nodes); end
+
+  # The leading literal text of one argument and whether a
+  # non-literal part follows it.
+  #
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:122
+  def literal_text(node); end
 end
 
-# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:20
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:33
+RuboCop::Cop::RSpecRails::FileFixture::FIXTURES_DIR = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:31
 RuboCop::Cop::RSpecRails::FileFixture::MSG = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:21
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/file_fixture.rb:32
 RuboCop::Cop::RSpecRails::FileFixture::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
 # Checks that tests use `have_http_status` instead of equality matchers.
@@ -206,114 +266,114 @@ class RuboCop::Cop::RSpecRails::HttpStatus < ::RuboCop::Cop::Base
   def checker_class; end
 end
 
-# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:228
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:224
 class RuboCop::Cop::RSpecRails::HttpStatus::BeStatusStyleChecker < ::RuboCop::Cop::RSpecRails::HttpStatus::StyleCheckerBase
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:235
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:231
   def autocorrectable?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:239
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:235
   def offense_range; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:229
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:225
   def offensive?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:243
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:239
   def prefer; end
 
   private
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:259
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:255
   def normalize_str; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:249
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:245
   def status_code; end
 end
 
-# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:202
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:198
 class RuboCop::Cop::RSpecRails::HttpStatus::NumericStyleChecker < ::RuboCop::Cop::RSpecRails::HttpStatus::StyleCheckerBase
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:210
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:206
   def autocorrectable?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:203
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:199
   def offensive?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:214
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:210
   def prefer; end
 
   private
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:220
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:216
   def number; end
 end
 
 # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:71
 RuboCop::Cop::RSpecRails::HttpStatus::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:114
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:110
 class RuboCop::Cop::RSpecRails::HttpStatus::StyleCheckerBase
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:122
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:118
   def initialize(node); end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:142
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:138
   def allowed_symbol?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:134
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:130
   def current; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:156
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:152
   def custom_http_status_code?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:151
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:147
   def known_status_code?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:146
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:142
   def known_status_symbol?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:126
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:122
   def message; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:120
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:116
   def node; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:160
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:156
   def numeric_status_code?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:164
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:160
   def numeric_string?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:138
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:134
   def offense_range; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:168
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:164
   def status_code_number; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:172
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:168
   def status_code_symbol; end
 end
 
-# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:118
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:114
 RuboCop::Cop::RSpecRails::HttpStatus::StyleCheckerBase::ALLOWED_STATUSES = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:115
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:111
 RuboCop::Cop::RSpecRails::HttpStatus::StyleCheckerBase::MSG = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:117
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:113
 RuboCop::Cop::RSpecRails::HttpStatus::StyleCheckerBase::MSG_UNKNOWN_STATUS_CODE = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:178
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:174
 class RuboCop::Cop::RSpecRails::HttpStatus::SymbolicStyleChecker < ::RuboCop::Cop::RSpecRails::HttpStatus::StyleCheckerBase
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:186
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:182
   def autocorrectable?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:179
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:175
   def offensive?; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:190
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:186
   def prefer; end
 
   private
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:196
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/http_status.rb:192
   def symbol; end
 end
 
@@ -424,28 +484,28 @@ class RuboCop::Cop::RSpecRails::InferredSpecType < ::RuboCop::Cop::RSpec::Base
   # @param [RuboCop::AST::PairNode] node
   # @return [RuboCop::AST::Node]
   #
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/inferred_spec_type.rb:111
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/inferred_spec_type.rb:107
   def detect_removable_node(node); end
 
   # @return [String]
   #
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/inferred_spec_type.rb:120
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/inferred_spec_type.rb:116
   def file_path; end
 
   # @return [Hash]
   #
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/inferred_spec_type.rb:138
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/inferred_spec_type.rb:134
   def inferences; end
 
   # @param [RuboCop::AST::PairNode] node
   # @return [Boolean]
   #
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/inferred_spec_type.rb:126
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/inferred_spec_type.rb:122
   def inferred_type?(node); end
 
   # @return [Symbol, nil]
   #
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/inferred_spec_type.rb:131
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/inferred_spec_type.rb:127
   def inferred_type_from_file_path; end
 
   # @param [RuboCop::AST::Node] node
@@ -817,19 +877,19 @@ class RuboCop::Cop::RSpecRails::NegationBeValid < ::RuboCop::Cop::Base
 
   private
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/negation_be_valid.rb:78
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/negation_be_valid.rb:74
   def message(_matcher); end
 
   # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/negation_be_valid.rb:61
   def offense?(node); end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/negation_be_valid.rb:74
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/negation_be_valid.rb:70
   def offense_range(node); end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/negation_be_valid.rb:95
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/negation_be_valid.rb:87
   def replaced_matcher; end
 
-  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/negation_be_valid.rb:82
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/negation_be_valid.rb:78
   def replaced_runner; end
 end
 
@@ -910,6 +970,211 @@ RuboCop::Cop::RSpecRails::ReceivePerformLater::RESTRICT_ON_SEND = T.let(T.unsafe
 
 # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/receive_perform_later.rb:44
 RuboCop::Cop::RSpecRails::ReceivePerformLater::RUNNERS = T.let(T.unsafe(nil), Array)
+
+# Enforces use of ActiveSupport TimeHelpers instead of Timecop.
+#
+# ### Migration
+#
+# `Timecop.freeze` should be replaced with `freeze_time` when used
+# without arguments. Where a `duration` has been passed to `freeze`, it
+# should be replaced with `travel`. Likewise, where a `time` has been
+# passed to `freeze`, it should be replaced with `travel_to`.
+#
+# `travel` accepts an `ActiveSupport::Duration`, and is a shorthand for
+# `travel_to(Time.now + duration)`, so it already leaves the clock
+# frozen, exactly as `Timecop.freeze(duration)` does. Neither call is
+# offered as an autocorrection, because a duration and a time are
+# indistinguishable in the source while needing different replacements.
+#
+# `Timecop.scale` should be replaced by explicitly calling `travel` or
+# `travel_to` with the expected `durations` or `times`, respectively,
+# rather than relying on allowing time to continue to flow.
+#
+# `Timecop.return` should be replaced with `travel_back`, with or
+# without a block.
+#
+# `Timecop.travel` should be replaced by `travel` or `travel_to` when
+# passed a `duration` or `time`, respectively. As with `Timecop.scale`,
+# rather than relying on time continuing to flow, it should be travelled
+# to explicitly.
+#
+# ### Rails version
+#
+# The cop only runs on Rails 7.1 and newer, where every replacement it
+# suggests exists. The version is taken from `TargetRailsVersion`, then
+# from the `railties` entry of the lock file, and Rails 7.1 is assumed
+# when neither is available.
+#
+# @safety
+#   The autocorrection is unsafe because `TimeHelpers` are not included
+#   by default, and must be manually included by updating `rails_helper`
+#   accordingly:
+#
+#   ```ruby
+#   RSpec.configure do |config|
+#     config.include ActiveSupport::Testing::TimeHelpers
+#   end
+#   ```
+#
+# @safety
+#   Also, the autocorrection is unsafe because `TimeHelpers` round down
+#   time to a whole second. Use the `with_usec: true` wherever a test
+#   depends on the fractional part of a second.
+#
+# @safety
+#   Also, the autocorrection is unsafe for nested `Timecop` calls.
+#
+# @example
+#   # bad
+#   Timecop.freeze
+#   Timecop.freeze(duration)
+#   Timecop.freeze(time)
+#
+#   # good
+#   freeze_time
+#   travel(duration)
+#   travel_to(time)
+#
+#   # bad
+#   Timecop.freeze { expect(neo).to be_caught }
+#   Timecop.freeze(duration) { expect(miller_vacation).to last_years }
+#   Timecop.freeze(time) { expect(top).to spin_forever }
+#
+#   # good
+#   freeze_time { expect(hand).to stop_bullets }
+#   travel(duration) { expect(cooper).to grow_corn_again }
+#   travel_to(time) { expect(us).to need_to_go_deeper }
+#
+#   # bad
+#   Timecop.travel(duration)
+#   Timecop.travel(time)
+#
+#   # good
+#   travel(duration)
+#   travel_to(time)
+#
+#   # bad
+#   Timecop.return
+#   Timecop.return { expect(melissa).to be_erased }
+#
+#   # good
+#   travel_back
+#   travel_back { expect(melissa).to be_alive }
+#
+#   # bad
+#   Timecop.scale(factor)
+#   Timecop.scale(factor) { expect(marty).to see_diplodocus }
+#
+#   # good
+#   travel(duration)
+#   travel_to(time)
+#   travel(duration) { expect(mccomb).to have_vanished }
+#   travel_to(time) { expect(marty).to see_a_hoverboard }
+#
+# @example `SpecTypes` configuration
+#   # `TimeHelpers` would leak a frozen clock into subsequent examples,
+#   #  so the cop only inspects those example groups that include the
+#   # `RSpec::Rails::RailsExampleGroup`, which runs the `after_teardown`.
+#
+#   # Configure the cop to inspect custom types:
+#
+#   # .rubocop.yml
+#   # RSpecRails/Timecop:
+#   #   SpecTypes:
+#   #     - service
+#
+#   # spec/rails_helper.rb
+#   RSpec.configure do |config|
+#     config.include RSpec::Rails::RailsExampleGroup, type: :service
+#   end
+#
+#   # bad
+#   RSpec.describe 'TerminationService', type: :service do
+#     it 'travels to the past' do
+#       Timecop.travel("1984-05-12")
+#       expect(t800).to seek_sarah
+#     end
+#   end
+#
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:130
+class RuboCop::Cop::RSpecRails::Timecop < ::RuboCop::Cop::RSpec::Base
+  extend ::RuboCop::Cop::AutoCorrector
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:172
+  def on_send(node); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:161
+  def rails_group?(param0 = T.unsafe(nil), param1); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:168
+  def rails_metadata?(param0 = T.unsafe(nil), param1); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:148
+  def timecop?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:153
+  def timecop_send(param0 = T.unsafe(nil)); end
+
+  private
+
+  # FIXME: shamelessly borrowed from rubocop-rspec's expect_output.rb
+  #
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:239
+  def inside_example_scope?(node); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:229
+  def inside_rails_example_group?(node); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:194
+  def on_timecop_freeze(node, arguments); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:204
+  def on_timecop_return(node); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:210
+  def on_timecop_scale(node); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:182
+  def on_timecop_send(node, message, arguments); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:214
+  def on_timecop_travel(node); end
+
+  # `TargetRailsVersion` wins, then the lock file, with a fallback to 7.1
+  #
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:223
+  def rails_version; end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:218
+  def receiver_and_message_range(node); end
+
+  # pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:234
+  def spec_types; end
+end
+
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:137
+RuboCop::Cop::RSpecRails::Timecop::ADDENDUM = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:133
+RuboCop::Cop::RSpecRails::Timecop::FREEZE_MESSAGE = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:134
+RuboCop::Cop::RSpecRails::Timecop::FREEZE_WITH_ARGUMENTS_MESSAGE = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:145
+RuboCop::Cop::RSpecRails::Timecop::MINIMUM_RAILS_VERSION = T.let(T.unsafe(nil), Gem::Version)
+
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:144
+RuboCop::Cop::RSpecRails::Timecop::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Set)
+
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:136
+RuboCop::Cop::RSpecRails::Timecop::RETURN_MESSAGE = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:141
+RuboCop::Cop::RSpecRails::Timecop::SCALE_MESSAGE = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-rspec_rails#lib/rubocop/cop/rspec_rails/timecop.rb:139
+RuboCop::Cop::RSpecRails::Timecop::TRAVEL_MESSAGE = T.let(T.unsafe(nil), String)
 
 # Checks for time travel helpers in `around` hooks.
 #
@@ -1004,7 +1269,7 @@ module RuboCop::RSpecRails; end
 #
 # pkg:gem/rubocop-rspec_rails#lib/rubocop/rspec_rails/plugin.rb:8
 class RuboCop::RSpecRails::Plugin < ::LintRoller::Plugin
-  # :nocov:
+  # simplecov:disable
   #
   # pkg:gem/rubocop-rspec_rails#lib/rubocop/rspec_rails/plugin.rb:10
   def about; end
@@ -1012,7 +1277,7 @@ class RuboCop::RSpecRails::Plugin < ::LintRoller::Plugin
   # pkg:gem/rubocop-rspec_rails#lib/rubocop/rspec_rails/plugin.rb:24
   def rules(_context); end
 
-  # :nocov:
+  # simplecov:enable
   #
   # pkg:gem/rubocop-rspec_rails#lib/rubocop/rspec_rails/plugin.rb:20
   def supported?(context); end

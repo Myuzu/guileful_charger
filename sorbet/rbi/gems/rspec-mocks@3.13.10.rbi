@@ -43,7 +43,7 @@ module RSpec::Mocks
 
     # @private
     #
-    # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:386
+    # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:396
     def error_generator; end
 
     # Sets a message expectation on `subject`.
@@ -115,71 +115,71 @@ end
 # Handles the implementation of an `and_invoke` implementation.
 # @private
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:775
+# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:811
 class RSpec::Mocks::AndInvokeImplementation
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:776
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:812
   def initialize(procs_to_invoke); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:780
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:816
   def call(*args, **, &block); end
 end
 
 # Handles the implementation of an `and_return` implementation.
 # @private
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:759
+# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:795
 class RSpec::Mocks::AndReturnImplementation
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:760
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:796
   def initialize(values_to_return); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:764
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:800
   def call(*_args_to_ignore, &_block); end
 end
 
 # Represents an `and_call_original` implementation.
 # @private
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:818
+# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:854
 class RSpec::Mocks::AndWrapOriginalImplementation
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:819
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:855
   def initialize(method, block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:846
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:882
   def call(*args, **, &block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:826
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:862
   def initial_action=(_value); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:842
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:878
   def inner_action; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:830
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:866
   def inner_action=(_value); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:838
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:874
   def present?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:834
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:870
   def terminal_action=(_value); end
 
   private
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:853
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:889
   def cannot_modify_further_error; end
 end
 
-# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:824
+# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:860
 class RSpec::Mocks::AndWrapOriginalImplementation::CannotModifyFurtherError < ::StandardError; end
 
 # Handles the implementation of an `and_yield` declaration.
 # @private
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:732
+# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:768
 class RSpec::Mocks::AndYieldImplementation
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:733
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:769
   def initialize(args_to_yield, eval_context, error_generator); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:739
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:775
   def call(*_args_to_ignore, &block); end
 end
 
@@ -1167,7 +1167,7 @@ end
 # @deprecated We no longer raise this error but the constant remains until
 #   RSpec 4 for SemVer reasons.
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:26
+# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:36
 class RSpec::Mocks::CannotSupportArgMutationsError < ::StandardError; end
 
 # When a class's `.new` method is stubbed, we want to use the method
@@ -1734,204 +1734,204 @@ end
 
 # @private
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:36
+# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:46
 class RSpec::Mocks::ErrorGenerator
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:39
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:49
   def initialize(target = T.unsafe(nil)); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:71
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:81
   def default_error_message(expectation, expected_args, actual_args); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:132
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:142
   def describe_expectation(verb, message, expected_received_count, _actual_received_count, args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:215
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:225
   def expectation_on_nil_message(method_name); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:222
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:232
   def intro(unwrapped = T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:235
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:245
   def method_call_args_description(args, generic_prefix = T.unsafe(nil), matcher_prefix = T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:44
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:54
   def opts; end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:37
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:47
   def opts=(_arg0); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:203
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:213
   def raise_already_invoked_error(message, calling_customization); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:193
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:203
   def raise_cant_constrain_count_for_negated_have_received_error(count_constraint); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:170
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:180
   def raise_double_negation_error(wrapped_expression); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:77
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:87
   def raise_expectation_error(message, expected_received_count, argument_list_matcher, actual_received_count, expectation_count_type, args, backtrace_line = T.unsafe(nil), source_id = T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:164
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:174
   def raise_expectation_on_mocked_method(method); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:211
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:221
   def raise_expectation_on_nil_error(method_name); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:158
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:168
   def raise_expectation_on_unstubbed_method(method); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:123
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:133
   def raise_expired_test_double_error; end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:187
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:197
   def raise_have_received_disallowed(type, reason); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:118
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:128
   def raise_invalid_arguments_error(verifier); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:198
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:208
   def raise_method_not_stubbed_error(method_name); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:142
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:152
   def raise_missing_block_error(args_to_yield); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:59
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:69
   def raise_missing_default_stub_error(expectation, args_for_multiple_calls); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:111
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:121
   def raise_non_public_error(method_name, visibility); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:152
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:162
   def raise_only_valid_on_a_partial_double(method); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:137
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:147
   def raise_out_of_order_error(message); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:67
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:77
   def raise_similar_message_args_error(expectation, args_for_multiple_calls, backtrace_line = T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:54
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:64
   def raise_unexpected_message_args_error(expectation, args_for_multiple_calls, source_id = T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:49
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:59
   def raise_unexpected_message_error(message, args); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:87
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:97
   def raise_unimplemented_error(doubled_module, method_name, object); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:178
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:188
   def raise_verifying_double_not_defined_error(ref); end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:147
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:157
   def raise_wrong_arity_error(args_to_yield, signature); end
 
   private
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:328
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:338
   def __raise(message, backtrace_line = T.unsafe(nil), source_id = T.unsafe(nil)); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:356
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:366
   def arg_list(args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:366
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:376
   def count_message(count, expectation_count_type = T.unsafe(nil)); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:302
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:312
   def diff_message(expected_args, actual_args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:324
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:334
   def differ; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:268
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:278
   def error_message(expectation, args_for_multiple_calls); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:257
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:267
   def expected_part_of_expectation_error(expected_received_count, expectation_count_type, argument_list_matcher); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:351
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:361
   def format_args(args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:360
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:370
   def format_received_args(args_for_multiple_calls); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:380
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:390
   def group_count(index, args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:376
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:386
   def grouped_args(args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:320
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:330
   def list_of_exactly_one_string?(args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:347
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:357
   def notify(*args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:342
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:352
   def prepend_to_backtrace(exception, line); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:250
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:260
   def received_part_of_expectation_error(actual_received_count, args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:372
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:382
   def times(count); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:264
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:274
   def unexpected_arguments_message(expected_args_string, actual_args_string); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:312
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:322
   def unpack_string_args(formatted_expected_args, actual_args); end
 end
 
@@ -2319,7 +2319,7 @@ end
 # Raised when a test double is used after it has been torn
 # down (typically at the end of an rspec-core example).
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:10
+# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:20
 class RSpec::Mocks::ExpiredTestDoubleError < ::RSpec::Mocks::MockExpectationError; end
 
 # @private
@@ -2331,35 +2331,35 @@ RSpec::Mocks::IGNORED_BACKTRACE_LINE = T.let(T.unsafe(nil), String)
 # any number of sub-implementations.
 # @private
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:795
+# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:831
 class RSpec::Mocks::Implementation
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:798
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:834
   def call(*args, **, &block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:796
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:832
   def initial_action; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:796
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:832
   def initial_action=(_arg0); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:796
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:832
   def inner_action; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:796
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:832
   def inner_action=(_arg0); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:805
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:841
   def present?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:796
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:832
   def terminal_action; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:796
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:832
   def terminal_action=(_arg0); end
 
   private
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:811
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:847
   def actions; end
 end
 
@@ -3046,48 +3046,64 @@ class RSpec::Mocks::MessageExpectation
   # @example
   #   expect(dealer).to receive(:deal_card).at_least(9).times
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:252
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:256
   def at_least(n, &block); end
 
   # Constrain a message expectation to be received at most a specific
   # number of times.
   #
+  # If the message is received too many times, a {MockExpectationError}
+  # will be raised immediately. This usually stops the rest of the example
+  # from running, but not always. See the {MockExpectationError} documentation.
+  #
   # @return [MessageExpectation] self, to support further chaining.
   # @example
   #   expect(dealer).to receive(:deal_card).at_most(10).times
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:271
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:279
   def at_most(n, &block); end
 
   # Constrain a message expectation to be received a specific number of
   # times.
   #
+  # If the message is received too many times, a {MockExpectationError}
+  # will be raised immediately. This usually stops the rest of the example
+  # from running, but not always. See the {MockExpectationError} documentation.
+  #
   # @return [MessageExpectation] self, to support further chaining.
   # @example
   #   expect(dealer).to receive(:deal_card).exactly(10).times
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:239
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:243
   def exactly(n, &block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:404
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:431
   def inspect; end
 
   # Expect a message not to be received at all.
+  #
+  # If the message is received anyway, a {MockExpectationError}
+  # will be raised immediately. This usually stops the rest of the example
+  # from running, but not always. See the {MockExpectationError} documentation.
   #
   # @return [MessageExpectation] self, to support further chaining.
   # @example
   #   expect(car).to receive(:stop).never
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:296
-  def never; end
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:308
+  def never(&block); end
 
   # Expect a message to be received exactly one time.
+  #
+  # If the message is received more than that, a {MockExpectationError}
+  # will be raised immediately. This usually stops the rest of the example
+  # from running, but not always. See the {MockExpectationError} documentation.
   #
   # @return [MessageExpectation] self, to support further chaining.
   # @example
   #   expect(car).to receive(:go).once
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:307
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:326
   def once(&block); end
 
   # Expect messages to be received in a specific order.
@@ -3098,19 +3114,23 @@ class RSpec::Mocks::MessageExpectation
   #   expect(api).to receive(:run).ordered
   #   expect(api).to receive(:finish).ordered
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:382
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:409
   def ordered(&block); end
 
   # Expect a message to be received exactly three times.
+  #
+  # If the message is received more than that, a {MockExpectationError}
+  # will be raised immediately. This usually stops the rest of the example
+  # from running, but not always. See the {MockExpectationError} documentation.
   #
   # @return [MessageExpectation] self, to support further chaining.
   # @example
   #   expect(car).to receive(:go).thrice
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:329
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:356
   def thrice(&block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:289
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:297
   def time(&block); end
 
   # Syntactic sugar for `exactly`, `at_least` and `at_most`
@@ -3121,21 +3141,25 @@ class RSpec::Mocks::MessageExpectation
   #   expect(dealer).to receive(:deal_card).at_least(10).times
   #   expect(dealer).to receive(:deal_card).at_most(10).times
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:285
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:293
   def times(&block); end
 
   # @return [String] a nice representation of the message expectation
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:399
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:426
   def to_s; end
 
   # Expect a message to be received exactly two times.
+  #
+  # If the message is received more than that, a {MockExpectationError}
+  # will be raised immediately. This usually stops the rest of the example
+  # from running, but not always. See the {MockExpectationError} documentation.
   #
   # @return [MessageExpectation] self, to support further chaining.
   # @example
   #   expect(car).to receive(:go).twice
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:318
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:341
   def twice(&block); end
 
   # Constrains a stub or message expectation to invocations with specific
@@ -3163,8 +3187,13 @@ class RSpec::Mocks::MessageExpectation
   #   cart.add(Book.new(:isbn => 1934356379))
   #   # => passes
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:362
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:389
   def with(*args, **, &block); end
+
+  private
+
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:435
+  def raise_negated_block_error; end
 end
 
 # @private
@@ -3174,174 +3203,174 @@ end
 # the simplest way to split the public from private stuff to make it
 # easier to publish the docs for the APIs we want published.
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:415
+# pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:448
 module RSpec::Mocks::MessageExpectation::ImplementationDetails
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:426
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:459
   def initialize(error_generator, expectation_ordering, expected_from, method_double, type = T.unsafe(nil), opts = T.unsafe(nil), &implementation_block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:605
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:638
   def actual_received_count_matters?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:592
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:625
   def additional_expected_calls; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:549
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:582
   def advise(*args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:462
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:495
   def and_yield_receiver_to_implementation; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:419
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:452
   def argument_list_matcher=(_arg0); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:504
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:537
   def called_max_times?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:581
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:614
   def description_for(verb); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:524
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:557
   def ensure_expected_ordering_received!; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:416
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:449
   def error_generator; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:575
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:608
   def expectation_count_type; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:458
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:491
   def expected_args; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:520
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:553
   def expected_messages_received?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:557
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:590
   def generate_error; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:529
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:562
   def ignoring_args?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:416
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:449
   def implementation; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:609
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:642
   def increase_actual_received_count!; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:481
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:514
   def invoke(parent_stub, *args, **, &block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:495
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:528
   def invoke_without_incrementing_received_count(parent_stub, *args, **, &block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:471
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:504
   def matches?(message, *args, **); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:533
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:566
   def matches_at_least_count?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:537
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:570
   def matches_at_most_count?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:541
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:574
   def matches_exact_count?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:511
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:544
   def matches_name_but_not_args(message, *args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:417
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:450
   def message; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:500
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:533
   def negative?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:601
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:634
   def negative_expectation_for?(message); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:597
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:630
   def ordered?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:418
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:451
   def orig_object; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:588
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:621
   def raise_out_of_order_error; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:571
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:604
   def raise_unexpected_message_args_error(args_for_multiple_calls); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:476
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:509
   def safe_invoke(parent_stub, *args, **, &block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:490
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:523
   def safe_invoke_without_incrementing_received_count(parent_stub, *args, **, &block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:545
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:578
   def similar_messages; end
 
   # @private
   #
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:423
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:456
   def type; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:553
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:586
   def unadvise(args); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:515
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:548
   def verify_messages_received; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:467
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:500
   def yield_receiver_to_implementation_block?; end
 
   protected
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:416
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:449
   def error_generator=(_arg0); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:419
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:452
   def expected_from=(_arg0); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:419
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:452
   def expected_received_count=(_arg0); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:416
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:449
   def implementation=(_arg0); end
 
   private
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:617
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:650
   def exception_source_id; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:669
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:702
   def has_been_invoked?; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:692
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:725
   def initial_implementation_action=(action); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:696
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:729
   def inner_implementation_action=(action); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:636
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:669
   def invoke_incrementing_actual_calls_by(increment, allowed_to_fail, parent_stub, *args, **, &block); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:621
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:654
   def invoking_internals; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:625
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:658
   def invoking_internals=(value); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:673
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:706
   def raise_already_invoked_error_if_necessary(calling_customization); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:679
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:712
   def set_expected_received_count(relativity, n); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:702
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:738
   def terminal_implementation_action=(action); end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:706
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:742
   def warn_about_stub_override; end
 
-  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:713
+  # pkg:gem/rspec-mocks#lib/rspec/mocks/message_expectation.rb:749
   def wrap_original(method_name, &block); end
 end
 
@@ -3605,12 +3634,23 @@ end
 # `and_return`) is called on a message expectation which has already been
 # invoked.
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:18
+# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:28
 class RSpec::Mocks::MockExpectationAlreadyInvokedError < ::Exception; end
 
 # Raised when a message expectation is not satisfied.
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:6
+# This inherits from `Exception` (not `StandardError`) so that a
+# `rescue => e` or `rescue StandardError` in the code under test
+# will not accidentally swallow it. This allows RSpec to immediately
+# halt execution of the tested code when an unexpected message is received.
+#
+# However, code that does `rescue Exception` *will* intercept this error.
+# The failure will still be reported at the end of the example,
+# but the tested code will continue executing instead of stopping immediately,
+# which may cause confusing behavior or misleading secondary errors.
+# Raised when a message expectation is not satisfied.
+#
+# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:16
 class RSpec::Mocks::MockExpectationError < ::Exception; end
 
 # An implementation of rspec-mocks' reference interface.
@@ -3664,7 +3704,7 @@ end
 
 # @private
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:31
+# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:41
 class RSpec::Mocks::NegationUnsupportedError < ::StandardError; end
 
 # @private
@@ -3842,7 +3882,7 @@ end
 
 # Raised when doubles or partial doubles are used outside of the per-test lifecycle.
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:13
+# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:23
 class RSpec::Mocks::OutsideOfExampleError < ::StandardError; end
 
 # @private
@@ -4577,7 +4617,7 @@ end
 
 # @private
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:29
+# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:39
 class RSpec::Mocks::UnsupportedMatcherError < ::StandardError; end
 
 # @private
@@ -4602,7 +4642,7 @@ end
 
 # @private
 #
-# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:33
+# pkg:gem/rspec-mocks#lib/rspec/mocks/error_generator.rb:43
 class RSpec::Mocks::VerifyingDoubleNotDefinedError < ::StandardError; end
 
 # Used in place of a `VerifyingExistingMethodDouble` for the specific case

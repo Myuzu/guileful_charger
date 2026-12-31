@@ -8152,6 +8152,7 @@ class ActiveRecord::Base
   include ::ActiveRecord::SignedId
   include ::ActiveRecord::Suppressor
   include ::ActiveRecord::Marshalling::Methods
+  include ::MoneyRails::ActiveRecord::Monetizable
   include ::ActiveStorage::Attached::Model
   include ::ActiveStorage::Reflection::ActiveRecordExtensions
   include ::ActionText::Attribute
@@ -8214,6 +8215,8 @@ class ActiveRecord::Base
   extend ::ActiveRecord::TokenFor::ClassMethods
   extend ::ActiveRecord::SignedId::ClassMethods
   extend ::ActiveRecord::Suppressor::ClassMethods
+  extend ::MoneyRails::ActiveRecord::Monetizable::PersistenceHooks
+  extend ::MoneyRails::ActiveRecord::Monetizable::ClassMethods
   extend ::ActiveStorage::Attached::Model::ClassMethods
   extend ::ActiveStorage::Reflection::ActiveRecordExtensions::ClassMethods
   extend ::ActionText::Attribute::ClassMethods

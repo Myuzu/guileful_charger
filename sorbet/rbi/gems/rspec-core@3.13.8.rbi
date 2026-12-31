@@ -198,10 +198,10 @@ end
 # @private
 # Unnamed example group used by `SuiteHookContext`.
 #
-# pkg:gem/rspec-core#lib/rspec/core/example_group.rb:782
+# pkg:gem/rspec-core#lib/rspec/core/example_group.rb:791
 class RSpec::Core::AnonymousExampleGroup < ::RSpec::Core::ExampleGroup
   class << self
-    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:783
+    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:792
     def metadata; end
   end
 end
@@ -3176,7 +3176,7 @@ class RSpec::Core::ExampleGroup
 
   private
 
-  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:765
+  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:774
   def method_missing(name, *args, **); end
 
   class << self
@@ -3596,7 +3596,7 @@ class RSpec::Core::ExampleGroup
 
     private
 
-    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:749
+    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:758
     def method_missing(name, *args); end
   end
 end
@@ -3612,7 +3612,7 @@ RSpec::Core::ExampleGroup::INSTANCE_VARIABLE_TO_IGNORE = T.let(T.unsafe(nil), Sy
 # being called from within an example rather than from within an example
 # group block.
 #
-# pkg:gem/rspec-core#lib/rspec/core/example_group.rb:747
+# pkg:gem/rspec-core#lib/rspec/core/example_group.rb:756
 class RSpec::Core::ExampleGroup::WrongScopeError < ::NoMethodError; end
 
 # Dumps a list of hashes in a pretty, human readable format
@@ -3770,7 +3770,10 @@ end
 # @private
 #
 # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:183
-RSpec::Core::ExclusionRules = RSpec::Core::FilterRules
+class RSpec::Core::ExclusionRules < ::RSpec::Core::FilterRules
+  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:184
+  def include_example?(example); end
+end
 
 # @private
 #
@@ -4137,7 +4140,7 @@ class RSpec::Core::Formatters::BaseFormatter
   # @param _notification [NullNotification] (Ignored)
   # @see RSpec::Core::Formatters::Protocol#close
   #
-  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:50
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:51
   def close(_notification); end
 
   # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:17
@@ -4152,7 +4155,7 @@ class RSpec::Core::Formatters::BaseFormatter
   #   subclass of `RSpec::Core::ExampleGroup`
   # @see RSpec::Core::Formatters::Protocol#example_group_started
   #
-  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:42
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:43
   def example_group_started(notification); end
 
   # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:18
@@ -4163,19 +4166,22 @@ class RSpec::Core::Formatters::BaseFormatter
   # @param notification [StartNotification]
   # @see RSpec::Core::Formatters::Protocol#start
   #
-  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:32
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:33
   def start(notification); end
 
   private
 
-  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:64
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:72
   def output_supports_sync; end
 
-  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:60
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:65
   def restore_sync_output; end
 
-  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:56
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:57
   def start_sync_output; end
+
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/base_formatter.rb:76
+  def sync_started?; end
 end
 
 # Base for all of RSpec's built-in formatters. See
@@ -5016,17 +5022,17 @@ class RSpec::Core::Formatters::JsonFormatter < ::RSpec::Core::Formatters::BaseFo
   # pkg:gem/rspec-core#lib/rspec/core/formatters/json_formatter.rb:56
   def close(_notification); end
 
-  # pkg:gem/rspec-core#lib/rspec/core/formatters/json_formatter.rb:60
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/json_formatter.rb:61
   def dump_profile(profile); end
 
   # @api private
   #
-  # pkg:gem/rspec-core#lib/rspec/core/formatters/json_formatter.rb:79
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/json_formatter.rb:80
   def dump_profile_slowest_example_groups(profile); end
 
   # @api private
   #
-  # pkg:gem/rspec-core#lib/rspec/core/formatters/json_formatter.rb:67
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/json_formatter.rb:68
   def dump_profile_slowest_examples(profile); end
 
   # pkg:gem/rspec-core#lib/rspec/core/formatters/json_formatter.rb:24
@@ -5046,7 +5052,7 @@ class RSpec::Core::Formatters::JsonFormatter < ::RSpec::Core::Formatters::BaseFo
 
   private
 
-  # pkg:gem/rspec-core#lib/rspec/core/formatters/json_formatter.rb:88
+  # pkg:gem/rspec-core#lib/rspec/core/formatters/json_formatter.rb:89
   def format_example(example); end
 end
 
@@ -6400,32 +6406,32 @@ RSpec::Core::Hooks::HookCollections::SCOPE_ALIASES = T.let(T.unsafe(nil), Hash)
 
 # @private
 #
-# pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:186
+# pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:190
 class RSpec::Core::InclusionRules < ::RSpec::Core::FilterRules
-  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:187
+  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:191
   def add(*args); end
 
-  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:191
+  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:195
   def add_with_low_priority(*args); end
 
-  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:195
+  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:199
   def include_example?(example); end
 
-  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:203
+  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:207
   def split_file_scoped_rules; end
 
-  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:199
+  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:203
   def standalone?; end
 
   private
 
-  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:213
+  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:217
   def apply_standalone_filter(updated); end
 
-  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:226
+  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:230
   def is_standalone_filter?(rules); end
 
-  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:221
+  # pkg:gem/rspec-core#lib/rspec/core/filter_manager.rb:225
   def replace_filters(new_rules); end
 end
 
@@ -9375,48 +9381,48 @@ end
 
 # Contains information about the inclusion site of a shared example group.
 #
-# pkg:gem/rspec-core#lib/rspec/core/example_group.rb:789
+# pkg:gem/rspec-core#lib/rspec/core/example_group.rb:798
 class RSpec::Core::SharedExampleGroupInclusionStackFrame
   # @private
   #
-  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:796
+  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:805
   def initialize(shared_group_name, inclusion_location); end
 
   # @return [String] Description of this stack frame, in the form used by
   #   RSpec's built-in formatters.
   #
-  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:812
+  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:821
   def description; end
 
   # @return [String] The {#inclusion_location}, formatted for display by a formatter.
   #
-  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:802
+  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:811
   def formatted_inclusion_location; end
 
   # @return [String] the location where the shared example was included
   #
-  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:793
+  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:802
   def inclusion_location; end
 
   # @return [String] the name of the shared example group
   #
-  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:791
+  # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:800
   def shared_group_name; end
 
   class << self
     # @private
     #
-    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:818
+    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:827
     def current_backtrace; end
 
     # @private
     #
-    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:836
+    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:845
     def shared_example_group_inclusions; end
 
     # @private
     #
-    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:823
+    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:832
     def with_frame(name, location); end
   end
 end
@@ -9815,24 +9821,24 @@ end
 # Namespace for the example group subclasses generated by top-level
 # `describe`.
 #
-# pkg:gem/rspec-core#lib/rspec/core/example_group.rb:846
+# pkg:gem/rspec-core#lib/rspec/core/example_group.rb:855
 module RSpec::ExampleGroups
   extend ::RSpec::Support::RecursiveConstMethods
 
   class << self
-    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:849
+    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:858
     def assign_const(group); end
 
-    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:869
+    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:878
     def base_name_for(group); end
 
-    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:857
+    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:866
     def constant_scope_for(group); end
 
-    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:902
+    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:911
     def disambiguate(name, const_scope); end
 
-    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:863
+    # pkg:gem/rspec-core#lib/rspec/core/example_group.rb:872
     def remove_all_constants; end
   end
 end

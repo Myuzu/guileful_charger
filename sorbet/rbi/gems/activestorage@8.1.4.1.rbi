@@ -10,6 +10,7 @@ class ActiveRecord::Base
   include ::ActiveModel::AttributeAssignment
   include ::ActiveModel::Access
   include ::ActiveModel::Serialization
+  extend ::MoneyRails::ActiveRecord::Monetizable::PersistenceHooks
   extend ::ActiveRecord::SignedId::DeprecateSignedIdVerifierSecret
 end
 

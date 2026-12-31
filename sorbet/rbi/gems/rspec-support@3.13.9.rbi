@@ -727,10 +727,10 @@ end
 # @private
 # On 1.9 and up, this is in core, so we just use the real one
 #
-# pkg:gem/rspec-support#lib/rspec/support/reentrant_mutex.rb:65
+# pkg:gem/rspec-support#lib/rspec/support/reentrant_mutex.rb:67
 class RSpec::Support::Mutex < ::Thread::Mutex
   class << self
-    # pkg:gem/rspec-support#lib/rspec/support/reentrant_mutex.rb:70
+    # pkg:gem/rspec-support#lib/rspec/support/reentrant_mutex.rb:72
     def new; end
   end
 end
@@ -738,7 +738,7 @@ end
 # If you mock Mutex.new you break our usage of Mutex, so
 # instead we capture the original method to return Mutexes.
 #
-# pkg:gem/rspec-support#lib/rspec/support/reentrant_mutex.rb:68
+# pkg:gem/rspec-support#lib/rspec/support/reentrant_mutex.rb:70
 RSpec::Support::Mutex::NEW_MUTEX_METHOD = T.let(T.unsafe(nil), Method)
 
 # @api private
@@ -1062,10 +1062,10 @@ class RSpec::Support::ReentrantMutex
 
   private
 
-  # pkg:gem/rspec-support#lib/rspec/support/reentrant_mutex.rb:35
+  # pkg:gem/rspec-support#lib/rspec/support/reentrant_mutex.rb:37
   def enter; end
 
-  # pkg:gem/rspec-support#lib/rspec/support/reentrant_mutex.rb:40
+  # pkg:gem/rspec-support#lib/rspec/support/reentrant_mutex.rb:42
   def exit; end
 end
 
