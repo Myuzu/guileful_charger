@@ -150,63 +150,72 @@ class Monetize::ParseError < ::Monetize::Error; end
 
 # pkg:gem/monetize#lib/monetize/parser.rb:2
 class Monetize::Parser
-  # pkg:gem/monetize#lib/monetize/parser.rb:39
+  # pkg:gem/monetize#lib/monetize/parser.rb:41
   def initialize(input, fallback_currency = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:45
+  # pkg:gem/monetize#lib/monetize/parser.rb:47
   def parse; end
 
   private
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:94
+  # pkg:gem/monetize#lib/monetize/parser.rb:100
   def apply_multiplier(multiplier_exp, amount); end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:98
+  # pkg:gem/monetize#lib/monetize/parser.rb:104
   def apply_sign(negative, amount); end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:86
+  # pkg:gem/monetize#lib/monetize/parser.rb:92
   def assume_from_symbol?; end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:102
+  # pkg:gem/monetize#lib/monetize/parser.rb:108
   def compute_currency; end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:90
+  # pkg:gem/monetize#lib/monetize/parser.rb:77
+  def currency; end
+
+  # pkg:gem/monetize#lib/monetize/parser.rb:96
   def expect_whole_subunits?; end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:107
-  def extract_major_minor(num, currency); end
+  # pkg:gem/monetize#lib/monetize/parser.rb:117
+  def extract_major_minor(num); end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:127
-  def extract_major_minor_with_single_delimiter(num, currency, delimiter); end
+  # pkg:gem/monetize#lib/monetize/parser.rb:139
+  def extract_major_minor_with_single_delimiter(num, delimiter); end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:146
+  # pkg:gem/monetize#lib/monetize/parser.rb:155
   def extract_major_minor_with_tentative_delimiter(num, delimiter); end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:167
+  # pkg:gem/monetize#lib/monetize/parser.rb:174
   def extract_multiplier; end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:176
+  # pkg:gem/monetize#lib/monetize/parser.rb:183
   def extract_sign(input); end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:73
+  # pkg:gem/monetize#lib/monetize/parser.rb:75
   def fallback_currency; end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:73
+  # pkg:gem/monetize#lib/monetize/parser.rb:75
   def input; end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:123
-  def minor_has_correct_dp_for_currency_subunit?(minor, currency); end
+  # pkg:gem/monetize#lib/monetize/parser.rb:135
+  def minor_has_correct_decimal_places_for_currency?(minor); end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:73
-  def options; end
+  # pkg:gem/monetize#lib/monetize/parser.rb:63
+  def normalize_number(num); end
 
   # pkg:gem/monetize#lib/monetize/parser.rb:75
+  def options; end
+
+  # pkg:gem/monetize#lib/monetize/parser.rb:81
   def parse_currency; end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:182
+  # pkg:gem/monetize#lib/monetize/parser.rb:113
+  def remove_separator(num, separator); end
+
+  # pkg:gem/monetize#lib/monetize/parser.rb:189
   def split_major_minor(num, delimiter); end
 
-  # pkg:gem/monetize#lib/monetize/parser.rb:67
+  # pkg:gem/monetize#lib/monetize/parser.rb:69
   def to_big_decimal(value); end
 end
 
@@ -218,6 +227,9 @@ Monetize::Parser::CURRENCY_SYMBOL_REGEX = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/monetize#lib/monetize/parser.rb:37
 Monetize::Parser::DEFAULT_DECIMAL_MARK = T.let(T.unsafe(nil), String)
+
+# pkg:gem/monetize#lib/monetize/parser.rb:38
+Monetize::Parser::DEFAULT_MINOR = T.let(T.unsafe(nil), String)
 
 # pkg:gem/monetize#lib/monetize/parser.rb:35
 Monetize::Parser::MULTIPLIER_REGEXP = T.let(T.unsafe(nil), Regexp)

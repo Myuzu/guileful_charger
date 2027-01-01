@@ -35,7 +35,7 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Integration of RubyMoney - Money with Rails
-gem "money-rails", "~> 3.0.0"
+gem "money-rails", "~> 3.1.0"
 
 # State machines for Ruby classes
 gem "aasm", "~> 6.0.0"

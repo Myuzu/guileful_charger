@@ -4241,18 +4241,18 @@ class RSpec::Matchers::BuiltIn::Include < ::RSpec::Matchers::BuiltIn::BaseMatche
   # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:138
   def comparing_hash_to_a_subset?(expected_item); end
 
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:213
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:229
   def convert_to_hash?(obj); end
 
   # :nocov:
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:186
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:189
   def count_enumerable(expected_item); end
 
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:191
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:207
   def count_inclusions; end
 
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:203
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:219
   def diff_would_wrongly_highlight_matched_item?; end
 
   # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:121
@@ -4260,6 +4260,16 @@ class RSpec::Matchers::BuiltIn::Include < ::RSpec::Matchers::BuiltIn::BaseMatche
 
   # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:96
   def format_failure_message(preposition); end
+
+  # Determines if actual is a range and contains elements that do not support iteration.
+  # The usual requirement for a Range supporting iteration is that its beginning element
+  # implements `succ`. Time is different; it implements `succ` but that method is
+  # deprecated as of 1.9.2.  Attempting to iterate through a Range of Times raises a
+  # TypeError on many common Ruby implementations.  We treat Ranges of Time objects as
+  # non-iterable to ensure safety.
+  #
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:201
+  def non_iterable_range?(actual); end
 
   # pkg:gem/rspec-expectations#lib/rspec/matchers/built_in/include.rb:116
   def perform_match(&block); end
@@ -5584,38 +5594,38 @@ end
 # override any of these using the {RSpec::Matchers::DSL::Macros Macros} methods
 # from within an `RSpec::Matchers.define` block.
 #
-# pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:385
+# pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:386
 module RSpec::Matchers::DSL::DefaultImplementations
   include ::RSpec::Matchers::BuiltIn::BaseMatcher::DefaultFailureMessages
 
   # The default description.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:395
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:396
   def description; end
 
   # @api private
   # Used internally by objects returns by `should` and `should_not`.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:390
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:391
   def diffable?; end
 
   # Most matchers do not expect call stack jumps.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:412
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:413
   def expects_call_stack_jump?; end
 
   # Matchers do not support block expectations by default. You
   # must opt-in.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:403
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:404
   def supports_block_expectations?; end
 
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:407
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:408
   def supports_value_expectations?; end
 
   private
 
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:418
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:419
   def chained_method_clause_sentences; end
 end
 
@@ -5791,7 +5801,7 @@ module RSpec::Matchers::DSL::Macros
 
   private
 
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:312
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:313
   def assign_attributes(attr_names); end
 
   # Does the following:
@@ -5812,33 +5822,33 @@ module RSpec::Matchers::DSL::Macros
   # (e.g. assigning `@actual`, rescueing errors, etc) and
   # can `super` to the user's definition.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:346
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:347
   def define_user_override(method_name, user_def, &our_def); end
 end
 
 # Defines deprecated macro methods from RSpec 2 for backwards compatibility.
 # @deprecated Use the methods from {Macros} instead.
 #
-# pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:354
+# pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:355
 module RSpec::Matchers::DSL::Macros::Deprecated
   # @deprecated Use {Macros#failure_message} instead.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:368
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:369
   def failure_message_for_should(&definition); end
 
   # @deprecated Use {Macros#failure_message_when_negated} instead.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:374
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:375
   def failure_message_for_should_not(&definition); end
 
   # @deprecated Use {Macros#match} instead.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:356
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:357
   def match_for_should(&definition); end
 
   # @deprecated Use {Macros#match_when_negated} instead.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:362
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:363
   def match_for_should_not(&definition); end
 end
 
@@ -5852,7 +5862,7 @@ RSpec::Matchers::DSL::Macros::RAISE_NOTIFIER = T.let(T.unsafe(nil), Proc)
 # of the singleton class of an instance, and will have the
 # {RSpec::Matchers::DSL::Macros Macros} methods available.
 #
-# pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:433
+# pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:434
 class RSpec::Matchers::DSL::Matcher
   include ::RSpec::Matchers::BuiltIn::BaseMatcher::DefaultFailureMessages
   include ::RSpec::Matchers::DSL::DefaultImplementations
@@ -5863,18 +5873,18 @@ class RSpec::Matchers::DSL::Matcher
 
   # @api private
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:462
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:463
   def initialize(name, declarations, matcher_execution_context, *expected, &block_arg); end
 
   # Exposes the value being matched against -- generally the object
   # object wrapped by `expect`.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:449
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:450
   def actual; end
 
   # The block parameter used in the expectation
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:456
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:457
   def block_arg; end
 
   # Provides the expected value. This will return an array if
@@ -5882,7 +5892,7 @@ class RSpec::Matchers::DSL::Matcher
   # will return a single value.
   # @see #expected_as_array
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:483
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:484
   def expected; end
 
   # Returns the expected value as an an array. This exists primarily
@@ -5890,30 +5900,30 @@ class RSpec::Matchers::DSL::Matcher
   # always returned an array.
   # @see #expected
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:495
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:496
   def expected_as_array; end
 
   # Adds the name (rather than a cryptic hex number)
   # so we can identify an instance of
   # the matcher in error messages (e.g. for `NoMethodError`)
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:500
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:501
   def inspect; end
 
   # The name of the matcher.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:459
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:460
   def name; end
 
   # Exposes the exception raised during the matching by `match_unless_raises`.
   # Could be useful to extract details for a failure message.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:453
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:454
   def rescued_exception; end
 
   private
 
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:523
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:524
   def actual_arg_for(block); end
 
   # Takes care of forwarding unhandled messages to the
@@ -5923,14 +5933,14 @@ class RSpec::Matchers::DSL::Matcher
   # Rails' test helper methods, but it's also a useful
   # feature in its own right.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:533
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:534
   def method_missing(method, *args, **, &block); end
 
   # Indicates that this matcher responds to messages
   # from the `@matcher_execution_context` as well.
   # Also, supports getting a method object for such methods.
   #
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:508
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/dsl.rb:509
   def respond_to_missing?(method, include_private = T.unsafe(nil)); end
 end
 
@@ -5986,12 +5996,18 @@ class RSpec::Matchers::MatcherDelegator < ::RSpec::Matchers::BaseDelegator
   # pkg:gem/rspec-expectations#lib/rspec/matchers/matcher_delegator.rb:39
   def method_missing(*args, &block); end
 
+  # ActiveSupport defines `Object#with`; when it loads after this file the
+  # blank slate above can't remove it, so `with` is forwarded explicitly.
+  #
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/matcher_delegator.rb:45
+  def with(*args, **, &block); end
+
   private
 
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/matcher_delegator.rb:55
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/matcher_delegator.rb:62
   def initialize_copy(other); end
 
-  # pkg:gem/rspec-expectations#lib/rspec/matchers/matcher_delegator.rb:44
+  # pkg:gem/rspec-expectations#lib/rspec/matchers/matcher_delegator.rb:51
   def respond_to_missing?(name, include_all = T.unsafe(nil)); end
 end
 
